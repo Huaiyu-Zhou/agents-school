@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+generative_agents/environment/frontend_server/storage/test_run_*
+generative_agents/environment/frontend_server/temp_storage/*
+!generative_agents/environment/frontend_server/temp_storage/.gitkeep
+*.log
+*.sqlite3
+
+# API keys (should not be committed)
+secrets.txt
+*.key
+*.pem
+
+# Git worktrees
+.worktrees/
