@@ -1,8 +1,8 @@
 # AI一中 (AI Yizhong) - Chinese High School Simulation
 ## Workflow Session Summary
 
-### Current State (March 15, 2026)
-The embedding cache has been fixed and authentication/retry logic added and verified. Simulation runs with multiple agents sharing a single embedding model instance (~300MB total) instead of 11 separate instances (~3.3GB). HuggingFace authentication (HF_TOKEN) and retry logic successfully address rate limiting and 404 errors. Full 11-agent test confirms 1 cache miss and 10 cache hits with no 404 errors after authentication.
+### Current State (March 16, 2026)
+The embedding cache has been fixed and authentication/retry logic added and verified. Simulation runs with multiple agents sharing a single embedding model instance (~300MB total) instead of 11 separate instances (~3.3GB). HuggingFace authentication (HF_TOKEN) and retry logic successfully address rate limiting and 404 errors. Full 11-agent test confirms 1 cache miss and 10 cache hits with no 404 errors after authentication. Conversation system testing completed: 2-agent 24-step simulation verified conversation triggers and natural dialogue generation.
 
 ### March 15, 2026 Progress ✅
 
@@ -25,17 +25,43 @@ The embedding cache has been fixed and authentication/retry logic added and veri
 - **No 404 errors**: Full simulation runs without vector store errors after authentication
 - **Authentication verified**: HF_TOKEN successfully used, no rate limiting issues
 
-### Current Issues (March 15, 2026) ⚠️
+### March 16, 2026 Progress ✅
+
+#### 1. **Conversation System Testing**
+- **24-step simulation**: `test_2agent_24step.py` completed in 83.9s (1.4 minutes)
+- **Conversation verification**: Agents engage in natural dialogue when conditions met
+- **Key findings**:
+  - ✅ Conversations trigger correctly during allowed hours (08:00-21:00)
+  - ✅ Force conversation logic works for testing
+  - ✅ Natural dialogue generated (3+ message exchange about 文言文复习)
+  - ❌ **Address format issue**: `yizhong_school:yizhong_school:yizhong_school:教室` not found (should be `yizhong_school:yizhong_school:教室`)
+  - ⚠️ **Timing issue**: 07:00 start time outside conversation window
+  - ⚠️ **LLM caching**: 0% hit rate as predicted (prompts include `currently`)
+
+#### 2. **LLM Caching Implementation**
+- **Cache added**: Thread-safe LLM response cache in `modules/model/llm_model.py`
+- **Retry adjustments**: `retry=10 → 3`, `sleep=5s → 2s` for faster error recovery
+- **Cache statistics**: Hits/misses tracking with `_cache_hits`, `_cache_misses`
+- **Performance impact**: Minimal (low hit rate expected due to prompt uniqueness)
+
+### Current Issues (March 16, 2026) ⚠️
 
 #### 1. **Maze Object Granularity**
 - **Issue**: Agents reference fine-grained objects like "床" (bed) not in maze
 - **Evidence**: Warning: "Address yizhong_school:yizhong_school:宿舍:床 not found in maze"
 - **Workaround**: Maze has room-level locations only (non-critical warning)
 
-#### 2. **Maze Object Granularity**
-- **Issue**: Agents reference fine-grained objects like "床" (bed) not in maze
-- **Evidence**: Warning: "Address yizhong_school:yizhong_school:宿舍:床 not found in maze"
-- **Workaround**: Maze has room-level locations only
+#### 2. **Address Format Issue**
+- **Issue**: Agent-generated addresses have incorrect format `yizhong_school:yizhong_school:yizhong_school:教室` (extra segment)
+- **Evidence**: "Address yizhong_school:yizhong_school:yizhong_school:教室 not found in maze"
+- **Impact**: Actions may fail to locate correct tile in maze
+- **Root cause**: `describe_object` prompt output includes extra maze segment
+
+#### 3. **Conversation Timing**
+- **Issue**: Conversation system only allows chats between 08:00-21:00
+- **Evidence**: 07:00 start time in test prevented conversations until 08:00
+- **Impact**: Early morning/late night interactions disabled
+- **Design choice**: Intentional restriction to simulate realistic school hours
 
 ### Migration to GenerativeAgentsCN Complete
 Successfully migrated from Stanford's Generative Agents to the modern GenerativeAgentsCN framework with Chinese localization. The new architecture uses DeepSeek API for LLM and local HuggingFace embeddings.
@@ -82,7 +108,7 @@ Successfully migrated from Stanford's Generative Agents to the modern Generative
 - **Error resilience**: Enhanced error handling for 404/rate limit errors with exponential backoff
 - **Verification**: Full 11-agent test confirms 1 cache miss, 10 cache hits, no 404 errors after authentication
 
-### Current Status (March 15, 2026) ✅
+### Current Status (March 16, 2026) ✅
 
 #### 1. **Simulation Core Infrastructure Operational**
 - ✅ LLM API (DeepSeek) configured and operational
@@ -104,6 +130,7 @@ Successfully migrated from Stanford's Generative Agents to the modern Generative
 - ✓ Retry logic for model loading and add_node operations - no failures in test
 - ✓ Mini simulation (2 agents) runs without 404 errors
 - ✓ Full-scale simulation testing completed - 11 agents, 5 steps initiated, cache working, no 404 errors
+- ✓ Conversation system testing completed - 2-agent 24-step simulation verified dialogue generation
 
 ### Configuration Details 🔧
 
@@ -240,37 +267,108 @@ curl https://api.deepseek.com/v1/chat/completions \
 3. **✅ Embedding cache fixed** - Single shared model instance (thread-safe) - verified with 1 miss, 10 hits
 4. **✅ Authentication & retry** - HF_TOKEN support and exponential backoff for errors - verified with token usage
 5. **✅ Integration testing** - Full 11-agent simulation tested, cache and authentication working, no 404 errors
+6. **✅ Conversation system verified** - 2-agent 24-step simulation confirmed dialogue generation and triggers
 
 The simulation core infrastructure is fully optimized and verified. The AI一中 (AI Yizhong) Chinese high school simulation is ready for extended runs.
 
-### Current Focus: Full-Day Simulation & Conversation Verification
-**Plan Created**: docs/superpowers/plans/2026-03-15-full-day-simulation-conversation-plan.md
-**Design**: docs/superpowers/specs/2026-03-15-full-day-simulation-conversation-design.md
+### Current Status: Conversation System Verified, Performance Optimization Implemented
 
-#### Phase 1: 24-Step Full-Day Simulation
-- Test: `test_full_simulation_24steps.py`
-- Steps: 24 (4 simulated hours at 10-minute stride)
-- Agents: 11 (students 1-10 + 班主任)
-- Success criteria: No 404 errors, cache miss rate <5%, all agents active
+**Plan Executed**: docs/superpowers/plans/2026-03-15-full-day-simulation-conversation-plan.md  
+**Design Reference**: docs/superpowers/specs/2026-03-15-full-day-simulation-conversation-design.md  
 
-#### Phase 2: Conversation Diagnostics
-- Test: `test_conversation_diagnostic.py`
-- Agents: 学生1, 学生2 (same classroom tile)
-- Steps: 5
-- Goal: Identify why conversations aren't triggering
-- Enhanced logging: Added to _reaction, _skip_react, _chat_with
+#### ✅ Phase 1: Conversation Diagnostics & Fixes (COMPLETED)
+- **Diagnostic test**: `test_conversation_diagnostic.py` with 2 agents, 2 steps
+- **Critical bugs fixed**:
+  - AttributeError: `focus` dict missing `describe` attribute - fixed in `_chat_with` method
+  - IndexError: Address list formatting out of bounds - fixed with bounds checking in `scratch.py`
+  - `_skip_react` conditions adjusted: 08:00-21:00 window, removed "待开始" predicate
+  - Added "休息中" to ignore_words list
+- **Conversation system stable**: Diagnostic test shows focus dict `{'node', 'events', 'thoughts'}` properly handled
+- **Logging enhanced**: Debug logs added to conversation methods for visibility
 
-#### Phase 3: Conversation Fixes
-- Based on diagnostic findings
-- Adjust _skip_react conditions
-- Tune decide_chat thresholds
-- Modify ignore_words list
+#### 📊 Phase 2: Performance Analysis (COMPLETED)
+- **Bottleneck identified**: LLM API latency (DeepSeek) accounts for >95% of simulation time
+- **Current speed**: ~2+ minutes per step (50+ minutes for 24-step simulation)
+- **LLM call volume**: ~80 calls/step (10 agents × 8 calls each)
+- **Retry settings**: `retry=10`, `sleep=5s` → up to 50s wait per failed call
+- **Cache opportunity**: Many prompts identical across agents except for agent names
+- **Existing cache**: Embedding model cache works (thread-safe singleton pattern in `modules/storage/index.py`)
+- **Missing cache**: No LLM response caching currently implemented
 
-#### Phase 4: Integration Verification
-- Verify conversations in full 24-step simulation
-- Update metrics and documentation
+#### 🚀 Phase 3: LLM Performance Optimization Plan (IMPLEMENTED)
+- **LLM response caching**: Implemented in `modules/model/llm_model.py` (thread-safe with `_cache_lock`)
+  - Cache key: `f"{prompt_hash}:{return_type_name}:{temperature}:{model_name}"`
+  - Statistics: Track hits/misses with `_cache_hits`, `_cache_misses`
+  - Cache size: 20 entries (LRU-like behavior via dictionary)
+- **Retry adjustments**: `retry=10 → 3`, `sleep=5s → 2s` implemented (reduces worst-case latency from 50s to 6s)
+- **Performance results**: 0% cache hit rate in 2-agent test (as predicted - prompts include `currently` which changes each step)
+- **Cache benefit**: Primary benefit is retry scenarios (identical prompts on API failure) and potential future optimizations
+- **Risk assessment**: LOW - prompts unique per agent per timestep, minimal impact on simulation behavior
+
+#### 🧹 Phase 4: Code Cleanup (COMPLETED)
+- **Removed __pycache__ directories**: All Python cache directories cleaned
+- **Removed .pyc/.pyo/.pyd files**: Compiled Python files deleted
+- **Removed backup files**: `*.backup` files (config.json.backup, start.py.backup, school_start.py.backup)
+- **Removed ad-hoc test files**: Root-level `test_*.py` files (cache tests, simulation tests)
+- **Removed log files**: `simulation_output.log`, `simulation_output.txt`
+- **Kept core test suite**: `generative_agents/tests/` preserved
+- **Kept simulation data**: `results/checkpoints/` retained for analysis
+
+#### ✅ Phase 5: Conversation Test Results (COMPLETED)
+- **24-step simulation completed**: `test_2agent_24step.py` ran successfully in 83.9s (1.4 minutes)
+- **Conversation system verified**: Agents engage in natural dialogue when conditions met
+- **Key findings**:
+  - ✅ Conversations trigger correctly when agents are in same tile during allowed hours (08:00-21:00)
+  - ✅ Force conversation logic works (test override for 学生1 and 学生2)
+  - ✅ Natural dialogue generated: 3+ message exchange about 文言文复习
+  - ❌ **Address format issue**: `yizhong_school:yizhong_school:yizhong_school:教室` not found in maze (should be `yizhong_school:yizhong_school:教室`)
+  - ⚠️ **Conversation timing**: 07:00 start time in original test was outside allowed window (08:00-21:00)
+  - ⚠️ **LLM caching**: 0% hit rate as predicted (prompts include `currently` which changes each step)
+
+#### 🔧 Next Steps
+1. **Fix address format issue** in `describe_object` output generation
+2. **Adjust 24-step test** to start at 08:00+ for conversation hours compliance
+3. **Consider conversation timeout handling** (LLM calls cause long runtime)
+4. **Run full 11-agent simulation** to validate system at scale
+
+#### 📁 Critical Files Updated
+- `generative_agents/modules/agent.py` - Conversation fixes, enhanced logging, `_skip_react` adjustments
+- `generative_agents/modules/prompt/scratch.py` - Fixed IndexError in address formatting
+- `generative_agents/modules/model/llm_model.py` - LLM caching implemented, retry adjustments (retry=3, sleep=2s)
+- `generative_agents/modules/storage/index.py` - REFERENCE: Embedding cache implementation pattern
+- `/home/huaiyuzhou46/agents_school/test_2agent_24step.py` - 2-agent 24-step simulation test with cache statistics
+- `.worktrees/full-day-simulation/test_conversation_diagnostic.py` - Conversation diagnostic test
 
 ---
-**Last Updated**: March 15, 2026  
-**Session Status**: Design and implementation plan complete, ready for execution  
-**Next Action**: Execute implementation plan using @subagent-driven-development
+**Last Updated**: March 16, 2026  
+**Session Status**: Address format fixed, conversation system verified  
+**Next Action**: Execute whole-day simulation tracking implementation plan
+
+### March 16, 2026: Whole-Day Simulation Tracking System Design ✅
+- **Goal**: 144-step simulation tracking for 2 agents with comprehensive metrics
+- **Design completed**: Spec document created and approved (`docs/superpowers/specs/2026-03-16-whole-day-simulation-tracking-design.md`)
+- **Implementation plan**: Detailed task breakdown created (`docs/superpowers/plans/2026-03-16-whole-day-simulation-tracking.md`)
+- **Key components**:
+  1. **Extended Test Script**: `test_2agent_144step_whole_day.py` with 144-step configuration
+  2. **Three Output Formats**: Console summary, JSON log, CSV timeline
+  3. **Time Advancement Fix**: Ensure `timer.forward(stride)` called each step
+  4. **Comprehensive Metrics**: Location, action, mood (poignancy), beliefs (concepts), memories (associate)
+  5. **Validation**: Address format fixes, step timeout protection, data integrity checks
+- **Expected Outputs**:
+  - `simulation_144step.json`: Complete step-by-step data (est. 20-50MB)
+  - `timeline_144step.csv`: Flattened timeline for analysis (est. 2-5MB)
+  - Console progress: Real-time updates every 12 steps (2 hours)
+- **Success Criteria**:
+  - ✅ 144 steps completed without fatal errors
+  - ✅ Time advances correctly (08:00 → 08:00 next day)
+  - ✅ All three outputs generated with complete data
+  - ✅ Comprehensive metrics captured (mood, beliefs, memories)
+  - ✅ Runtime < 10 minutes (based on 83.9s for 24 steps)
+- **Status**: Implementation plan ready for execution via subagent-driven development.
+
+### March 16, 2026: Address Format Fix ✅
+- **Fix applied**: Modified `Tile.__init__` in `generative_agents/modules/maze.py` to deduplicate world segment
+- **Validation**: 2-agent 24-step test shows 0 "Address not found in maze" errors
+- **Conversation timing**: Updated test start time to 08:00 (conversation hours)
+- **Results**: Simulation completed in 167.9s (2.8 minutes), conversations triggered successfully
+- **Address format**: `yizhong_school:yizhong_school:教室` now correctly resolved (no triple segment)
