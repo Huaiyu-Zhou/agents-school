@@ -21,15 +21,17 @@ class ConsoleWriter:
     """Real-time console output with summary every 12 steps (2 hours)"""
     
     def __init__(self):
-        self.step_count = 0
+        self.step_count = 0  # Tracks total steps processed (available for future validation)
         
     def write_step_summary(self, step, simulation_time, agents_data, conversations):
         """Print human-readable step summary"""
         self.step_count += 1
+        # Extract HH:MM from simulation_time format "YYYYMMDD-HH:MM:SS" or "YYYYMMDD-HH:MM"
+        time_str = simulation_time.split('-')[1][:5]  # Get "HH:MM"
         
         # Every 12 steps (2 hours) or first/last step
         if step % 12 == 0 or step == 0 or step == 143:
-            print(f"\n--- Step {step + 1}/144 ({simulation_time[-5:]}) ---")
+            print(f"\n--- Step {step + 1}/144 ({time_str}) ---")
             
             for agent_name, agent_data in agents_data.items():
                 location = agent_data.get("tile", {}).get("address", ["未知"])[-1]
@@ -46,7 +48,7 @@ class ConsoleWriter:
         
         # Always print step progress every step
         if step % 6 == 0:  # Every hour
-            print(f"  Step {step + 1}/144: {simulation_time[-5:]} | ", end="")
+            print(f"  Step {step + 1}/144: {time_str} | ", end="")
             for agent_name in agents_data.keys():
                 print(f"{agent_name}✓ ", end="")
             print()
@@ -64,9 +66,13 @@ class JSONWriter:
         
     def save(self):
         """Write complete data to JSON file"""
-        with open(self.output_path, "w", encoding="utf-8") as f:
-            json.dump(self.data, f, ensure_ascii=False, indent=2)
-        print(f"JSON log saved to {self.output_path} ({len(self.data)} steps)")
+        try:
+            with open(self.output_path, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False, indent=2)
+            print(f"JSON log saved to {self.output_path} ({len(self.data)} steps)")
+        except (IOError, OSError) as e:
+            print(f"Error saving JSON log to {self.output_path}: {e}")
+            raise
 
 class CSVWriter:
     """Flattened CSV timeline for spreadsheet analysis"""
@@ -77,13 +83,20 @@ class CSVWriter:
         
     def add_row(self, step, simulation_time, agent_name, agent_data, conversation_data=None):
         """Add flattened row for one agent at one step"""
+        tile = agent_data.get("tile", {})
+        address_list = tile.get("address", ["未知"])
+        location_address = address_list[-1] if address_list else "未知"
+        coord = tile.get("coord", [0, 0])
+        location_x = coord[0] if len(coord) > 0 else 0
+        location_y = coord[1] if len(coord) > 1 else 0
+        
         row = {
             "step": step,
             "simulation_time": simulation_time,
             "agent": agent_name,
-            "location_address": agent_data.get("tile", {}).get("address", ["未知"])[-1],
-            "location_x": agent_data.get("tile", {}).get("coord", [0, 0])[0],
-            "location_y": agent_data.get("tile", {}).get("coord", [0, 0])[1],
+            "location_address": location_address,
+            "location_x": location_x,
+            "location_y": location_y,
             "currently": agent_data.get("currently", "未知状态"),
             "poignancy": agent_data.get("status", {}).get("poignancy", 0),
             "action_description": agent_data.get("action", {}).get("description", "无动作"),
@@ -100,14 +113,19 @@ class CSVWriter:
     def save(self):
         """Write CSV file with header"""
         if not self.rows:
+            print("Warning: No rows to write to CSV")
             return
             
         fieldnames = list(self.rows[0].keys())
-        with open(self.output_path, "w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(self.rows)
-        print(f"CSV timeline saved to {self.output_path} ({len(self.rows)} rows)")
+        try:
+            with open(self.output_path, "w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(self.rows)
+            print(f"CSV timeline saved to {self.output_path} ({len(self.rows)} rows)")
+        except (IOError, OSError) as e:
+            print(f"Error saving CSV timeline to {self.output_path}: {e}")
+            raise
 
 def create_144step_game():
     """Create a game with 学生1 and 学生2 for 144-step simulation
