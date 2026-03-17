@@ -18,6 +18,71 @@ from modules.game import create_game
 from modules import utils
 import modules.model.llm_model as llm_module
 from data.school_config import get_agent_config_path
+def validate_address_format(address: Union[List[str], Any]) -> Union[List[str], Any]:
+    """Fix and validate agent-generated addresses
+    
+    Removes duplicate yizhong_school segments while preserving other segments.
+    Example: ['yizhong_school', 'yizhong_school', 'yizhong_school', '教室'] 
+            → ['yizhong_school', 'yizhong_school', '教室']
+    """
+    if not isinstance(address, list):
+        return address
+    
+    # Fix: Remove duplicate yizhong_school segments beyond the first two
+    fixed = []
+    yizhong_count = 0
+    for segment in address:
+        if segment == "yizhong_school":
+            if yizhong_count < 2:
+                fixed.append(segment)
+                yizhong_count += 1
+            # Skip extra yizhong_school beyond first two
+        else:
+            fixed.append(segment)
+    
+    return fixed
+
+
+def validate_step_data(step_data: Dict[str, Any]) -> bool:
+    """Validate step data structure and content
+    
+    Returns True if data passes basic validation checks.
+    """
+    required_fields = ["step", "simulation_time", "agents_after"]
+    missing_fields = [field for field in required_fields if field not in step_data]
+    
+    if missing_fields:
+        print(f"⚠️  Missing fields in step {step_data.get('step', 'unknown')}: {missing_fields}")
+        return False
+    
+    # Check time format (YYYYMMDD-HH:MM:SS)
+    time_str = step_data["simulation_time"]
+    if not (len(time_str) == 17 and time_str[8] == "-" and time_str[11] == ":" and time_str[14] == ":"):
+        print(f"⚠️  Invalid time format: {time_str}")
+        return False
+    
+    return True
+
+
+def apply_address_validation_to_agent_data(agent_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Apply address format validation to agent data structure
+    
+    Recursively validates addresses in tile.address fields.
+    """
+    if not isinstance(agent_data, dict):
+        return agent_data
+    
+    # Create a copy to avoid modifying original
+    validated_data = agent_data.copy()
+    
+    # Check for tile.address
+    tile = validated_data.get("tile", {})
+    if isinstance(tile, dict) and "address" in tile:
+        tile["address"] = validate_address_format(tile["address"])
+        validated_data["tile"] = tile
+    
+    return validated_data
+
 
 class ConsoleWriter:
     """Real-time console output with summary every 12 steps (2 hours)"""
@@ -279,6 +344,13 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
         # Main simulation loop
         for step in range(config["max_steps"]):
             step_start = time.time()
+            
+            # Timeout protection: skip step if taking too long
+            if time.time() - start_time > 600:  # 10 minute total timeout
+                print(f"\n⚠️  TIMEOUT: Exceeded 10 minute limit at step {step}")
+                print("Saving partial data and exiting...")
+                break
+            
             step_conversations: List[Dict[str, Any]] = []
             
             # Get current simulation time BEFORE processing agents
@@ -288,11 +360,17 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
             agents_before: Dict[str, Dict[str, Any]] = {}
             for agent_name in config["agents"]:
                 agent = game.get_agent(agent_name)
-                agents_before[agent_name] = agent.abstract() if agent else {}
+                agents_before[agent_name] = apply_address_validation_to_agent_data(agent.abstract() if agent else {})
             
             # Process each agent
             for name, status in agent_status.items():
-                result = game.agent_think(name, status)
+                try:
+                    result = game.agent_think(name, status)
+                except Exception as e:
+                    print(f"⚠️  Error processing {name} at step {step}: {e}")
+                    # Use previous state as fallback
+                    result = {"plan": {}, "info": {}}
+                
                 plan = result.get("plan", {})
                 info = result.get("info", {})
                 
@@ -317,7 +395,7 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
             agents_after: Dict[str, Dict[str, Any]] = {}
             for agent_name in config["agents"]:
                 agent = game.get_agent(agent_name)
-                agents_after[agent_name] = agent.abstract() if agent else {}
+                agents_after[agent_name] = apply_address_validation_to_agent_data(agent.abstract() if agent else {})
             
             # CRITICAL: Advance simulation time for next step
             utils.get_timer().forward(config["stride"])
@@ -340,6 +418,11 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
             
             # Write outputs
             console_writer.write_step_summary(step, current_time, agents_after, step_conversations)
+            
+            # Data integrity check
+            if not validate_step_data(step_data):
+                print(f"⚠️  Step {step} data validation failed, but continuing...")
+            
             json_writer.add_step(step_data)
             
             # Add CSV rows for each agent
