@@ -20,14 +20,25 @@ from data.school_config import get_agent_config_path
 class ConsoleWriter:
     """Real-time console output with summary every 12 steps (2 hours)"""
     
-    def __init__(self):
+    def __init__(self) -> None:
         self.step_count = 0  # Tracks total steps processed (available for future validation)
+    
+    def _extract_time(self, simulation_time: str) -> str:
+        """Extract HH:MM from simulation_time format 'YYYYMMDD-HH:MM:SS' or 'YYYYMMDD-HH:MM'."""
+        try:
+            if '-' in simulation_time:
+                time_part = simulation_time.split('-')[1]
+                return time_part[:5]  # Get "HH:MM"
+            else:
+                return simulation_time[-5:] if len(simulation_time) >= 5 else simulation_time
+        except (IndexError, TypeError):
+            return simulation_time  # Fallback to original
         
-    def write_step_summary(self, step, simulation_time, agents_data, conversations):
+    def write_step_summary(self, step: int, simulation_time: str, agents_data: dict, conversations: list) -> None:
         """Print human-readable step summary"""
         self.step_count += 1
         # Extract HH:MM from simulation_time format "YYYYMMDD-HH:MM:SS" or "YYYYMMDD-HH:MM"
-        time_str = simulation_time.split('-')[1][:5]  # Get "HH:MM"
+        time_str = self._extract_time(simulation_time)
         
         # Every 12 steps (2 hours) or first/last step
         if step % 12 == 0 or step == 0 or step == 143:
@@ -56,15 +67,15 @@ class ConsoleWriter:
 class JSONWriter:
     """Complete step-by-step JSON log for programmatic analysis"""
     
-    def __init__(self, output_path="simulation_144step.json"):
+    def __init__(self, output_path: str = "simulation_144step.json") -> None:
         self.output_path = output_path
         self.data = []
         
-    def add_step(self, step_data):
+    def add_step(self, step_data: dict) -> None:
         """Add step data to in-memory list"""
         self.data.append(step_data)
         
-    def save(self):
+    def save(self) -> None:
         """Write complete data to JSON file"""
         try:
             with open(self.output_path, "w", encoding="utf-8") as f:
@@ -77,18 +88,27 @@ class JSONWriter:
 class CSVWriter:
     """Flattened CSV timeline for spreadsheet analysis"""
     
-    def __init__(self, output_path="timeline_144step.csv"):
+    def __init__(self, output_path: str = "timeline_144step.csv") -> None:
         self.output_path = output_path
         self.rows = []
+    
+    def _extract_coordinates(self, tile: dict) -> tuple[int, int]:
+        """Extract (x, y) coordinates from tile dict with type safety."""
+        coord = tile.get("coord", [0, 0])
+        if isinstance(coord, (list, tuple)):
+            location_x = coord[0] if len(coord) > 0 else 0
+            location_y = coord[1] if len(coord) > 1 else 0
+            return (location_x, location_y)
+        else:
+            # If coord is not a list/tuple (e.g., None, int, dict), default to (0, 0)
+            return (0, 0)
         
-    def add_row(self, step, simulation_time, agent_name, agent_data, conversation_data=None):
+    def add_row(self, step: int, simulation_time: str, agent_name: str, agent_data: dict, conversation_data: dict = None) -> None:
         """Add flattened row for one agent at one step"""
         tile = agent_data.get("tile", {})
         address_list = tile.get("address", ["未知"])
         location_address = address_list[-1] if address_list else "未知"
-        coord = tile.get("coord", [0, 0])
-        location_x = coord[0] if len(coord) > 0 else 0
-        location_y = coord[1] if len(coord) > 1 else 0
+        location_x, location_y = self._extract_coordinates(tile)
         
         row = {
             "step": step,
@@ -110,7 +130,7 @@ class CSVWriter:
         }
         self.rows.append(row)
         
-    def save(self):
+    def save(self) -> None:
         """Write CSV file with header"""
         if not self.rows:
             print("Warning: No rows to write to CSV")
