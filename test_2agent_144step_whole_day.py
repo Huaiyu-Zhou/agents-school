@@ -3,6 +3,7 @@
 
 import os
 import sys
+import argparse
 import json
 import csv
 import time
@@ -239,11 +240,14 @@ class CSVWriter:
             print(f"Error saving CSV timeline to {self.output_path}: {e}")
             raise
 
-def create_144step_game():
-    """Create a game with 学生1 and 学生2 for 144-step simulation
+def create_144step_game(max_steps: int = 144):
+    """Create a game with 学生1 and 学生2 for multi-step simulation
     
     Note: This function intentionally duplicates logic from test_2agent_24step.py
     to follow the template pattern. Future implementations will add tracking features.
+    
+    Args:
+        max_steps: Number of simulation steps to run (default: 144 for whole day)
     """
     config = {
         "name": "test_2agent_144step",
@@ -258,7 +262,7 @@ def create_144step_game():
             "学生1": "正在教室准备上课",
             "学生2": "正在教室准备上课"
         },
-        "max_steps": 144  # 144 steps = 24 hours
+        "max_steps": max_steps
     }
     
     # Load base config from data/config.json
@@ -289,16 +293,28 @@ def create_144step_game():
     
     return game, config
 
-def run_144step_simulation(dry_run: bool = False) -> bool:
-    """Run 144-step simulation with comprehensive tracking"""
+def run_144step_simulation(dry_run: bool = False, max_steps: int = 144, output_dir: str = ".") -> bool:
+    """Run multi-step simulation with comprehensive tracking
+    
+    Args:
+        dry_run: If True, only test setup without execution
+        max_steps: Number of simulation steps to run (default: 144 for whole day)
+        output_dir: Directory to save output files (default: current directory)
+    
+    Returns:
+        True if simulation completed successfully, False otherwise
+    """
     print("=" * 80)
-    print("144-STEP WHOLE-DAY SIMULATION TRACKING")
+    if max_steps == 144:
+        print(f"{max_steps}-STEP WHOLE-DAY SIMULATION TRACKING")
+    else:
+        print(f"{max_steps}-STEP SIMULATION TRACKING")
     print("Starting at 08:00, 10-minute steps, 2 agents (学生1 and 学生2)")
     print("=" * 80)
     
     if dry_run:
         print("DRY RUN: Testing simulation setup without actual execution")
-        print("Would run 144 steps with comprehensive tracking")
+        print(f"Would run {max_steps} steps with comprehensive tracking")
         return True
     
     # Change to generative_agents directory for relative paths
@@ -315,17 +331,22 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
     try:
         # Create game
         start_time = time.time()
-        game, config = create_144step_game()
+        game, config = create_144step_game(max_steps=max_steps)
         setup_time = time.time() - start_time
         
         print(f"Created game with {len(game.agents)} agents: {list(game.agents.keys())}")
         print(f"Start time: {config['start_time']}, Steps: {config['max_steps']}")
         print(f"Setup time: {setup_time:.1f}s")
         
+        # Prepare output paths
+        os.makedirs(output_dir, exist_ok=True)
+        json_path = os.path.join(output_dir, f"simulation_{max_steps}step.json")
+        csv_path = os.path.join(output_dir, f"timeline_{max_steps}step.csv")
+        
         # Initialize output writers
         console_writer = ConsoleWriter()
-        json_writer = JSONWriter("simulation_144step.json")
-        csv_writer = CSVWriter("timeline_144step.csv")
+        json_writer = JSONWriter(json_path)
+        csv_writer = CSVWriter(csv_path)
         
         # Initialize agent status tracking
         agent_status: Dict[str, Dict[str, Any]] = {}
@@ -339,7 +360,8 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
         step_times: List[float] = []
         llm_calls_per_step: List[int] = []
         
-        print(f"\nRunning {config['max_steps']} steps (24 hours at 10-minute stride)...")
+        hours = config['max_steps'] * 10 / 60
+        print(f"\nRunning {config['max_steps']} steps ({hours:.1f} hours at 10-minute stride)...")
         
         # Main simulation loop
         for step in range(config["max_steps"]):
@@ -456,7 +478,7 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
         csv_writer.save()
         
         # Print final statistics
-        print_final_statistics(total_time, step_times, _cache_hits, _cache_misses, json_writer.data)
+        print_final_statistics(total_time, step_times, _cache_hits, _cache_misses, json_writer.data, max_steps, json_path, csv_path)
         
         return True
         
@@ -469,10 +491,11 @@ def run_144step_simulation(dry_run: bool = False) -> bool:
         # Restore original working directory
         os.chdir(original_cwd)
 
-def print_final_statistics(total_time: float, step_times: List[float], cache_hits: int, cache_misses: int, simulation_data: List[Dict[str, Any]]) -> None:
+def print_final_statistics(total_time: float, step_times: List[float], cache_hits: int, cache_misses: int, simulation_data: List[Dict[str, Any]], max_steps: int = 144, json_path: str = "simulation_144step.json", csv_path: str = "timeline_144step.csv") -> None:
     """Print comprehensive simulation statistics"""
     print("\n" + "=" * 80)
-    print("SIMULATION COMPLETE - 144 STEPS (24 HOURS)")
+    hours = max_steps * 10 / 60
+    print(f"SIMULATION COMPLETE - {max_steps} STEPS ({hours:.1f} HOURS)")
     print("=" * 80)
     
     # Time statistics
@@ -522,25 +545,30 @@ def print_final_statistics(total_time: float, step_times: List[float], cache_hit
     
     # Output file sizes
     import os
-    json_size = os.path.getsize("simulation_144step.json") if os.path.exists("simulation_144step.json") else 0
-    csv_size = os.path.getsize("timeline_144step.csv") if os.path.exists("timeline_144step.csv") else 0
+    json_size = os.path.getsize(json_path) if os.path.exists(json_path) else 0
+    csv_size = os.path.getsize(csv_path) if os.path.exists(csv_path) else 0
     
     print(f"\n📁 OUTPUT FILES:")
-    print(f"  JSON log: simulation_144step.json ({json_size/1024:.1f} KB)")
-    print(f"  CSV timeline: timeline_144step.csv ({csv_size/1024:.1f} KB)")
+    print(f"  JSON log: {json_path} ({json_size/1024:.1f} KB)")
+    print(f"  CSV timeline: {csv_path} ({csv_size/1024:.1f} KB)")
     
     # Success criteria check
     print(f"\n✅ SUCCESS CRITERIA:")
-    print(f"  {len(simulation_data)} steps completed: {'✓' if len(simulation_data) == 144 else '✗'}")
+    print(f"  {len(simulation_data)} steps completed: {'✓' if len(simulation_data) == max_steps else '✗'}")
     print(f"  Time advanced correctly: {'✓' if len(simulation_data) > 0 else '✗'} (check timestamps)")
     print(f"  Outputs generated: {'✓' if json_size > 0 and csv_size > 0 else '✗'}")
     print(f"  Comprehensive data captured: {'✓' if len(simulation_data) > 0 and simulation_data[0].get('agents_after') else '✗'}")
 
 if __name__ == "__main__":
-    dry_run = "--dry-run" in sys.argv
-    success = run_144step_simulation(dry_run=dry_run)
+    parser = argparse.ArgumentParser(description="Run whole-day simulation with comprehensive tracking")
+    parser.add_argument("--dry-run", action="store_true", help="Test simulation setup without actual execution")
+    parser.add_argument("--steps", type=int, default=144, help="Number of simulation steps (default: 144 for whole day)")
+    parser.add_argument("--output-dir", type=str, default=".", help="Directory to save output files (default: current directory)")
+    args = parser.parse_args()
+    
+    success = run_144step_simulation(dry_run=args.dry_run, max_steps=args.steps, output_dir=args.output_dir)
     if success:
-        print("\n🎉 Whole-day simulation completed successfully!")
+        print("\n🎉 Simulation completed successfully!")
         sys.exit(0)
     else:
         print("\n❌ Simulation failed")
