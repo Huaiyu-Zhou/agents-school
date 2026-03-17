@@ -4,6 +4,7 @@
 import os
 import sys
 import json
+import csv
 from pathlib import Path
 
 # Add generative_agents directory to path
@@ -15,6 +16,98 @@ from modules.game import create_game
 from modules import utils
 import modules.model.llm_model as llm_module
 from data.school_config import get_agent_config_path
+
+class ConsoleWriter:
+    """Real-time console output with summary every 12 steps (2 hours)"""
+    
+    def __init__(self):
+        self.step_count = 0
+        
+    def write_step_summary(self, step, simulation_time, agents_data, conversations):
+        """Print human-readable step summary"""
+        self.step_count += 1
+        
+        # Every 12 steps (2 hours) or first/last step
+        if step % 12 == 0 or step == 0 or step == 143:
+            print(f"\n--- Step {step + 1}/144 ({simulation_time[-5:]}) ---")
+            
+            for agent_name, agent_data in agents_data.items():
+                location = agent_data.get("tile", {}).get("address", ["未知"])[-1]
+                currently = agent_data.get("currently", "未知状态")
+                poignancy = agent_data.get("status", {}).get("poignancy", 0)
+                action = agent_data.get("action", {}).get("description", "无动作")
+                
+                print(f"{agent_name}: {location} → {action} (poignancy: {poignancy})")
+                print(f"  状态: {currently}")
+            
+            if conversations:
+                for conv in conversations:
+                    print(f"💬 对话: {conv['agent']} ↔ {conv['partner']} 关于 {conv.get('topic', '未知')}")
+        
+        # Always print step progress every step
+        if step % 6 == 0:  # Every hour
+            print(f"  Step {step + 1}/144: {simulation_time[-5:]} | ", end="")
+            for agent_name in agents_data.keys():
+                print(f"{agent_name}✓ ", end="")
+            print()
+
+class JSONWriter:
+    """Complete step-by-step JSON log for programmatic analysis"""
+    
+    def __init__(self, output_path="simulation_144step.json"):
+        self.output_path = output_path
+        self.data = []
+        
+    def add_step(self, step_data):
+        """Add step data to in-memory list"""
+        self.data.append(step_data)
+        
+    def save(self):
+        """Write complete data to JSON file"""
+        with open(self.output_path, "w", encoding="utf-8") as f:
+            json.dump(self.data, f, ensure_ascii=False, indent=2)
+        print(f"JSON log saved to {self.output_path} ({len(self.data)} steps)")
+
+class CSVWriter:
+    """Flattened CSV timeline for spreadsheet analysis"""
+    
+    def __init__(self, output_path="timeline_144step.csv"):
+        self.output_path = output_path
+        self.rows = []
+        
+    def add_row(self, step, simulation_time, agent_name, agent_data, conversation_data=None):
+        """Add flattened row for one agent at one step"""
+        row = {
+            "step": step,
+            "simulation_time": simulation_time,
+            "agent": agent_name,
+            "location_address": agent_data.get("tile", {}).get("address", ["未知"])[-1],
+            "location_x": agent_data.get("tile", {}).get("coord", [0, 0])[0],
+            "location_y": agent_data.get("tile", {}).get("coord", [0, 0])[1],
+            "currently": agent_data.get("currently", "未知状态"),
+            "poignancy": agent_data.get("status", {}).get("poignancy", 0),
+            "action_description": agent_data.get("action", {}).get("description", "无动作"),
+            "action_duration": agent_data.get("action", {}).get("duration", 0),
+            "concepts_count": len(agent_data.get("concepts", {})),
+            "retrieved_count": len(agent_data.get("associate", {}).get("retrieved", [])),
+            "added_count": len(agent_data.get("associate", {}).get("added", [])),
+            "conversation_partner": conversation_data.get("partner") if conversation_data else "",
+            "conversation_topic": conversation_data.get("topic", "") if conversation_data else "",
+            "conversation_length": conversation_data.get("length", 0) if conversation_data else 0
+        }
+        self.rows.append(row)
+        
+    def save(self):
+        """Write CSV file with header"""
+        if not self.rows:
+            return
+            
+        fieldnames = list(self.rows[0].keys())
+        with open(self.output_path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(self.rows)
+        print(f"CSV timeline saved to {self.output_path} ({len(self.rows)} rows)")
 
 def create_144step_game():
     """Create a game with 学生1 and 学生2 for 144-step simulation
