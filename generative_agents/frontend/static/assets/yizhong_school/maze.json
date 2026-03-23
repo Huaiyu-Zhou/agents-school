@@ -1,0 +1,42 @@
+{
+    "world": "yizhong_school",
+    "tile_size": 32,
+    "size": [50, 60],
+    "map": {
+        "asset": "map",
+        "tileset_groups": {
+            "group_1": ["CuteRPG_Village_B", "interiors_pt1"]
+        },
+        "layers": [
+            {"name": "Ground", "tileset_group": "group_1"},
+            {"name": "Collisions", "tileset_group": ["blocks"], "depth": -1, "collision": {"exclusion": [-1]}}
+        ]
+    },
+    "camera": {"zoom_factor": 1, "zoom_range": [0.5, 10, 0.01]},
+    "tile_address_keys": ["world", "sector", "arena", "game_object"],
+    "tiles": [
+        {"coord": [10, 10], "address": ["yizhong_school", "教室"]},
+        {"coord": [10, 11], "address": ["yizhong_school", "教室"]},
+        {"coord": [10, 12], "address": ["yizhong_school", "教室"]},
+        {"coord": [11, 10], "address": ["yizhong_school", "教室"]},
+        {"coord": [11, 11], "address": ["yizhong_school", "教室"]},
+        {"coord": [15, 10], "address": ["yizhong_school", "走廊"]},
+        {"coord": [15, 11], "address": ["yizhong_school", "走廊"]},
+        {"coord": [20, 10], "address": ["yizhong_school", "办公室"]},
+        {"coord": [20, 11], "address": ["yizhong_school", "办公室"]},
+        {"coord": [25, 25], "address": ["yizhong_school", "操场"]},
+        {"coord": [30, 10], "address": ["yizhong_school", "食堂"]},
+        {"coord": [30, 11], "address": ["yizhong_school", "食堂"]},
+        {"coord": [35, 10], "address": ["yizhong_school", "体育馆"]},
+        {"coord": [45, 10], "address": ["yizhong_school", "宿舍"]},
+        {"coord": [45, 11], "address": ["yizhong_school", "宿舍"]},
+        {"coord": [5, 5], "address": ["yizhong_school", "网吧"]},
+        {"coord": [5, 6], "address": ["yizhong_school", "网吧"]},
+        {"coord": [6, 5], "address": ["yizhong_school", "网吧"]},
+        {"coord": [6, 6], "address": ["yizhong_school", "网吧"]},
+        {"coord": [8, 5], "address": ["yizhong_school", "小卖部"]},
+        {"coord": [8, 6], "address": ["yizhong_school", "小卖部"]},
+        {"coord": [9, 5], "address": ["yizhong_school", "小卖部"]},
+        {"coord": [9, 6], "address": ["yizhong_school", "小卖部"]}
+    ]
+}
