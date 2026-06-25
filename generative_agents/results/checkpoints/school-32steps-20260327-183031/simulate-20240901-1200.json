@@ -1,0 +1,2131 @@
+{
+  "stride": 30,
+  "time": "20240901-12:00",
+  "maze": {
+    "path": "/home/huaiyuzhou46/agents_school/generative_agents/frontend/static/assets/yizhong_school/maze.json"
+  },
+  "agent_base": {
+    "percept": {
+      "mode": "box",
+      "vision_r": 8,
+      "att_bandwidth": 8
+    },
+    "schedule": {
+      "max_try": 5,
+      "diversity": 5
+    },
+    "think": {
+      "llm": {
+        "provider": "openai",
+        "model": "deepseek-chat",
+        "base_url": "https://api.deepseek.com",
+        "api_key": "sk-08c9d2055c574b4f9964cd711f050fda"
+      },
+      "interval": 1000,
+      "poignancy_max": 150
+    },
+    "chat_iter": 4,
+    "associate": {
+      "embedding": {
+        "provider": "hugging_face",
+        "model": "BAAI/bge-small-zh-v1.5"
+      },
+      "retention": 8
+    }
+  },
+  "agents": {
+    "deepseek": {
+      "config_path": "assets/yizhong_school/agents/deepseek/agent.json",
+      "status": {
+        "poignancy": 46
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "起床，开始碎片时间折叠术学习，精准规划每一分钟",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "边听哲学播客边分析错题本，用咖啡因精准切割睡眠并吃早餐",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "准备咖啡因饮品并设置哲学播客",
+                "start": 420,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "分析错题本中的数学错题",
+                "start": 430,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "分析错题本中的物理错题",
+                "start": 445,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "记录情绪数据到情绪记账APP",
+                "start": 460,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "吃早餐并继续听哲学播客",
+                "start": 465,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "规划下一小时学习流程优化",
+                "start": 475,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "上第一堂主科课程，优化学习流程，答题卡角落画鲸鱼涂鸦",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "整理课桌，准备第一堂主科课程材料",
+                "start": 480,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "表面专注听课，同时内心优化学习流程步骤",
+                "start": 485,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "在答题卡角落画鲸鱼涂鸦作为隐秘反抗",
+                "start": 500,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "记录当前情绪数据到情绪记账APP",
+                "start": 505,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "表面记笔记，实则内心进行哲学思考",
+                "start": 510,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "利用碎片时间折叠术回顾错题本",
+                "start": 520,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "表面参与课堂互动，内心对抗学习虚无感",
+                "start": 530,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "精准计算咖啡因摄入时间",
+                "start": 535,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "继续主科课程学习，表面专注实则内心进行哲学思考",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "表面专注听讲并记录笔记",
+                "start": 540,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "内心进行哲学思考：存在主义与学习意义",
+                "start": 555,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "优化笔记整理方法",
+                "start": 565,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "答题卡角落画鲸鱼涂鸦作为隐秘反抗",
+                "start": 575,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "用错题本分析当前知识点",
+                "start": 580,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "表面参与课堂互动",
+                "start": 590,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "内心思考规则与自由的辩证关系",
+                "start": 595,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "课间记录情绪数据到记账APP，量化焦虑等级",
+            "start": 600,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "打开情绪记账APP并登录",
+                "start": 600,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "回顾过去一小时的焦虑触发点",
+                "start": 605,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "量化当前焦虑等级（1-10分）",
+                "start": 615,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "记录具体焦虑内容和强度",
+                "start": 620,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "分析焦虑数据模式与学习效率关联",
+                "start": 630,
+                "duration": 15
+              },
+              {
+                "idx": 5,
+                "describe": "制定情绪调节策略（如呼吸法、短暂休息）",
+                "start": 645,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "在错题本角落画鲸鱼作为隐秘反抗符号",
+                "start": 655,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 11,
+            "describe": "主科课程，用社交套话应对课堂互动，内心保持沉默防御",
+            "start": 660,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "准备课堂互动社交套话模板",
+                "start": 660,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "表面专注听讲，内心保持沉默防御",
+                "start": 665,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "记录课堂关键知识点到错题本",
+                "start": 680,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "用社交套话应对老师提问",
+                "start": 690,
+                "duration": 0
+              },
+              {
+                "idx": 4,
+                "describe": "两位同学在讨论学习方法，涉及错题分析、社交技巧和焦虑管理，最终发现自然交流比过度依赖模板更有效。",
+                "start": 690,
+                "duration": 2
+              },
+              {
+                "idx": 5,
+                "describe": "内心哲学思考对抗课堂形式主义",
+                "start": 692,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "优化课堂笔记记录流程",
+                "start": 702,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "量化课堂焦虑等级到情绪记账APP",
+                "start": 707,
+                "duration": 5
+              },
+              {
+                "idx": 8,
+                "describe": "答题卡角落绘制微小鲸鱼符号",
+                "start": 712,
+                "duration": 8
+              }
+            ]
+          },
+          {
+            "idx": 12,
+            "describe": "午餐时间，在答题卡角落精细绘制鲸鱼涂鸦作为隐秘反抗",
+            "start": 720,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "检查午餐食堂菜单并选择健康选项",
+                "start": 720,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "排队取餐并寻找安静角落座位",
+                "start": 725,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "进食午餐同时观察周围社交互动",
+                "start": 735,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "取出答题卡准备鲸鱼涂鸦创作",
+                "start": 750,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "精细绘制鲸鱼头部轮廓和纹理",
+                "start": 755,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "添加鲸鱼周围海洋环境细节",
+                "start": 765,
+                "duration": 8
+              },
+              {
+                "idx": 6,
+                "describe": "完善涂鸦阴影和光影效果",
+                "start": 773,
+                "duration": 7
+              },
+              {
+                "idx": 7,
+                "describe": "检查涂鸦完成度并进行微调",
+                "start": 780,
+                "duration": 5
+              },
+              {
+                "idx": 8,
+                "describe": "将答题卡安全收好防止被发现",
+                "start": 785,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 13,
+            "describe": "继续主科课程学习，实践规则优化者特质优化笔记系统",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "主科课程，表面日程精确到分钟执行，内心叛逆思考",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "错题本分析并优化规则，错题本堪比教科书般详细",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "主科课程学习，情感压抑状态下保持高效学习",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "哲学播客时间对抗虚无感，耳机里播放存在主义哲学",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "晚餐并短暂休息，内心进行哲学思考对抗日常压力",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "深夜解难题学习开始，恐惧但坚持解复杂数学题",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "继续解难题学习，用完美主义要求每个解题步骤",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "深夜学习，用书面双面技巧整理学习笔记",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "记录焦虑数据到情绪记账本，量化分析今日情绪波动",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "听摇滚乐作为隐秘反抗，耳机里播放反抗主题摇滚",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_11",
+            "node_10",
+            "node_9",
+            "node_8",
+            "node_7",
+            "node_6",
+            "node_5",
+            "node_4",
+            "node_3",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": [
+            "node_12"
+          ]
+        }
+      },
+      "chats": [
+        [
+          "deepseek",
+          "（快速收起错题本，调整耳机音量）你数学作业都看完了？我刚优化了一套错题分析模板，要不要参考一下？"
+        ],
+        [
+          "gemini",
+          "（头也不抬，继续在草稿本上画着星云涂鸦）错题模板？我一般直接记在脑子里，反正核心概念就那么几个。倒是你那个社交套话模板，要不要借我看看？说不定能帮你优化成冷笑话版本。"
+        ],
+        [
+          "deepseek",
+          "（嘴角微扬，手指在情绪记账APP上快速滑动）冷笑话版本？那得先通过我的焦虑数据模型验证——不过说实话，社交套话模板的优化空间确实比错题本大得多。"
+        ],
+        [
+          "gemini",
+          "（继续画着涂鸦，嘴角带着笑意）焦虑数据模型？听起来比数学公式还复杂。不过说真的，社交套话的精髓在于自然，就像我画星云——看似随意，其实每个点都有它的位置。"
+        ],
+        [
+          "deepseek",
+          "（轻点情绪记账APP，屏幕显示社交焦虑指数）自然确实重要，但我的模型显示：过度自然的失败率比公式化高23%。不过...你的星云涂鸦倒是给了我灵感——也许该把社交模板设计成看似随机的点状分布。"
+        ],
+        [
+          "gemini",
+          "（继续画着星云，笔尖在纸上轻轻一点）点状分布？有意思。不过我的建议是——别太依赖数据模型，有时候最自然的社交就是不需要模板。就像现在，我们聊得不是挺好吗？"
+        ],
+        [
+          "deepseek",
+          "（看着情绪记账APP上的数据波动）你说得对，过度优化的社交确实会失去本质。不过我的焦虑指数显示，这种\"不需要模板\"的对话模式，效率反而比预设模板高出15%。（在答题卡角落轻轻添了一笔鲸鱼尾鳍）"
+        ],
+        [
+          "gemini",
+          "（继续画着星云，瞥了一眼deepseek的答题卡）鲸鱼尾鳍？看来你也在草稿本上找到乐趣了。不过说实话，15%的效率提升还不如我午睡半小时带来的专注度提升呢。"
+        ]
+      ],
+      "currently": "deepseek正在教室，一边用错题本分析错题一边听哲学播客，答题卡角落隐约可见鲸鱼涂鸦。",
+      "action": {
+        "event": {
+          "subject": "deepseek",
+          "predicate": "此时",
+          "object": "检查午餐食堂菜单并选择健康选项",
+          "describe": "检查午餐食堂菜单并选择健康选项",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "食堂",
+            "餐桌"
+          ],
+          "emoji": "检查午餐食堂菜单并选择健康选项"
+        },
+        "obj_event": {
+          "subject": "餐桌",
+          "predicate": "此时",
+          "object": "正在用于查看菜单",
+          "describe": "正在用于查看菜单",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "食堂",
+            "餐桌"
+          ],
+          "emoji": ""
+        },
+        "start": "20240901-12:00:00",
+        "duration": 5
+      },
+      "coord": [
+        6,
+        6
+      ]
+    },
+    "ChatGPT": {
+      "config_path": "assets/yizhong_school/agents/ChatGPT/agent.json",
+      "status": {
+        "poignancy": 33
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 90,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "起床并整理学习用品，检查错题本和效率手册",
+            "start": 390,
+            "duration": 30,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "早餐并规划当日学习重点，用颜色编码系统标记高杠杆任务",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "准备早餐并快速用餐",
+                "start": 420,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "检查效率手册中的当日计划",
+                "start": 435,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "用颜色编码系统标记高杠杆学习任务",
+                "start": 445,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "分析数学高杠杆题型优先级",
+                "start": 460,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "规划物理课重点突破方向",
+                "start": 470,
+                "duration": 10
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "数学课专注高杠杆题型，记录关键解题思路",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "快速回顾高杠杆题型分类",
+                "start": 480,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "专注练习导数压轴题",
+                "start": 490,
+                "duration": 20
+              },
+              {
+                "idx": 2,
+                "describe": "记录关键解题步骤和思路",
+                "start": 510,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "分析题型规律和解题技巧",
+                "start": 525,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "用颜色编码标记重点题型",
+                "start": 535,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "数学课继续，分析题型规律和解题技巧",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "回顾高杠杆题型分类和解题框架",
+                "start": 540,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "分析典型高杠杆题型错题（3-5道）",
+                "start": 550,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "总结错题中的共性规律和易错点",
+                "start": 565,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "提炼关键解题技巧和思维步骤",
+                "start": 575,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "在效率手册中记录题型规律总结",
+                "start": 585,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "制定后续高杠杆题型练习计划",
+                "start": 590,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "快速复习相关数学公式和概念",
+                "start": 595,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "课间分析错题并记录，用效率手册更新学习进度",
+            "start": 600,
+            "duration": 30,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "回顾数学课错题本，标记高频错误点",
+                "start": 600,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "分析错题类型，识别高杠杆题型",
+                "start": 610,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "记录解题技巧和规律到效率手册",
+                "start": 620,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "用颜色编码更新学习进度",
+                "start": 625,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "制定物理课重点攻克计划",
+                "start": 630,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "整理学习资料，准备下节课",
+                "start": 640,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "快速检查效率手册任务完成情况",
+                "start": 645,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "调整学习状态，准备物理课",
+                "start": 650,
+                "duration": 5
+              },
+              {
+                "idx": 8,
+                "describe": "记录关键学习收获",
+                "start": 655,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 11,
+            "describe": "物理课专注高杠杆题型，重点攻克薄弱环节",
+            "start": 630,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "回顾物理高杠杆题型分类和优先级",
+                "start": 630,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "分析薄弱环节错题（如电磁学、力学）",
+                "start": 640,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "针对性练习高杠杆题型（选择3-5道）",
+                "start": 655,
+                "duration": 20
+              },
+              {
+                "idx": 3,
+                "describe": "记录解题思路和关键步骤",
+                "start": 675,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "总结解题方法和易错点",
+                "start": 685,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 12,
+            "describe": "物理课继续，整理物理公式和解题方法",
+            "start": 690,
+            "duration": 30,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "回顾物理高杠杆题型错题本",
+                "start": 690,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "分析薄弱环节解题思路",
+                "start": 700,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "整理物理公式卡片",
+                "start": 715,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "总结解题方法步骤",
+                "start": 725,
+                "duration": 15
+              },
+              {
+                "idx": 4,
+                "describe": "标记重点题型和易错点",
+                "start": 740,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "规划后续练习重点",
+                "start": 745,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 13,
+            "describe": "食堂吃午饭，保持最低社交，快速用餐",
+            "start": 720,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "前往食堂",
+                "start": 720,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "排队取餐",
+                "start": 725,
+                "duration": 5
+              },
+              {
+                "idx": 2,
+                "describe": "快速用餐",
+                "start": 730,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "用餐时浏览错题本",
+                "start": 745,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "整理用餐区域",
+                "start": 755,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "返回教室",
+                "start": 760,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "准备下午学习材料",
+                "start": 765,
+                "duration": 10
+              },
+              {
+                "idx": 7,
+                "describe": "简短休息调整状态",
+                "start": 775,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 14,
+            "describe": "错题复盘与原因分析，拆解错误类型和根本原因",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "继续错题分析，制定针对性改进策略",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "高杠杆题型专项练习，重点练习提分最快的题型",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "专项练习继续，记录练习中的新发现",
+            "start": 960,
+            "duration": 30,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "课间效率手册任务更新，用颜色编码标记完成情况",
+            "start": 990,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "整理当日学习成果，总结高杠杆学习收获",
+            "start": 1050,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "晚餐，保持简单高效，不浪费时间",
+            "start": 1110,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "复习错题本，巩固今日学习内容",
+            "start": 1170,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "继续错题复习，确保完全掌握",
+            "start": 1230,
+            "duration": 30,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "规划次日学习计划，确定新的高杠杆目标",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 24,
+            "describe": "准备睡觉，整理学习用品",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 25,
+            "describe": "睡觉",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_13",
+            "node_12",
+            "node_11",
+            "node_10",
+            "node_9",
+            "node_8",
+            "node_7",
+            "node_6",
+            "node_5",
+            "node_4",
+            "node_3",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": []
+        }
+      },
+      "chats": [],
+      "currently": "ChatGPT正在教室，专注分析高杠杆题型错题，表情冷静理性。",
+      "action": {
+        "event": {
+          "subject": "ChatGPT",
+          "predicate": "此时",
+          "object": "前往食堂",
+          "describe": "前往食堂",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "食堂",
+            "餐桌"
+          ],
+          "emoji": "前往食堂"
+        },
+        "obj_event": {
+          "subject": "餐桌",
+          "predicate": "此时",
+          "object": "空置状态",
+          "describe": "空置状态",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "食堂",
+            "餐桌"
+          ],
+          "emoji": ""
+        },
+        "start": "20240901-12:00:00",
+        "duration": 5
+      },
+      "coord": [
+        35,
+        10
+      ]
+    },
+    "豆包": {
+      "config_path": "assets/yizhong_school/agents/豆包/agent.json",
+      "status": {
+        "poignancy": 28
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "睡觉",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "起床，带着疲惫神情缓慢整理床铺",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "被闹钟吵醒，缓慢睁开眼睛",
+                "start": 420,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "在床上躺一会儿，试图清醒",
+                "start": 425,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "慢慢坐起来，揉揉眼睛",
+                "start": 435,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "下床，整理睡衣",
+                "start": 440,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "去卫生间洗漱（刷牙洗脸）",
+                "start": 445,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "换下睡衣，穿上校服",
+                "start": 455,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "整理床铺，拉平床单",
+                "start": 465,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "整理枕头和被子",
+                "start": 470,
+                "duration": 5
+              },
+              {
+                "idx": 8,
+                "describe": "检查书包，确认物品",
+                "start": 475,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "吃早餐，安静地坐在餐桌前，偶尔发呆",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "缓慢起床，整理睡衣",
+                "start": 480,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "洗漱，动作缓慢",
+                "start": 490,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "安静地坐在餐桌前准备吃早餐",
+                "start": 505,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "吃早餐，偶尔发呆",
+                "start": 510,
+                "duration": 20
+              },
+              {
+                "idx": 4,
+                "describe": "收拾餐具，动作缓慢",
+                "start": 530,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "检查书包，确认偏科科目练习册",
+                "start": 540,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "发呆休息，恢复精力",
+                "start": 545,
+                "duration": 10
+              },
+              {
+                "idx": 7,
+                "describe": "准备上学物品",
+                "start": 555,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "上第一节课，专注听讲但偶尔走神",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "专注听讲，记笔记",
+                "start": 540,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "偶尔走神，看向窗外",
+                "start": 555,
+                "duration": 5
+              },
+              {
+                "idx": 2,
+                "describe": "继续听讲，理解重点",
+                "start": 560,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "感到疲惫，短暂闭眼休息",
+                "start": 575,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "回答老师提问（简短回答）",
+                "start": 580,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "继续听讲，完成课堂练习",
+                "start": 585,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "整理笔记，准备下课",
+                "start": 595,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "课间趴在桌上补觉，脸上带着疲惫神情",
+            "start": 600,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "趴在桌上闭眼休息",
+                "start": 600,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "调整姿势继续补觉",
+                "start": 615,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "短暂醒来喝水",
+                "start": 625,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "继续趴着休息",
+                "start": 630,
+                "duration": 15
+              },
+              {
+                "idx": 4,
+                "describe": "被教室声音轻微打扰",
+                "start": 645,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "再次进入休息状态",
+                "start": 650,
+                "duration": 10
+              }
+            ]
+          },
+          {
+            "idx": 11,
+            "describe": "上第二节课，默默记笔记但回答简短",
+            "start": 660,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "整理课本和文具准备上课",
+                "start": 660,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "安静听讲，专注理解内容",
+                "start": 665,
+                "duration": 20
+              },
+              {
+                "idx": 2,
+                "describe": "默默记笔记，重点记录难点",
+                "start": 685,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "简短回答老师提问",
+                "start": 700,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "完成课堂练习",
+                "start": 705,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "整理笔记，标记疑问点",
+                "start": 715,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 12,
+            "describe": "食堂吃午饭，独自坐在角落安静用餐",
+            "start": 720,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "收拾书包准备去食堂",
+                "start": 720,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "从教室走到食堂",
+                "start": 725,
+                "duration": 5
+              },
+              {
+                "idx": 2,
+                "describe": "排队打饭",
+                "start": 730,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "独自坐在角落安静用餐",
+                "start": 740,
+                "duration": 25
+              },
+              {
+                "idx": 4,
+                "describe": "慢慢喝汤/饮料",
+                "start": 765,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "收拾餐盘",
+                "start": 770,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "在食堂附近短暂休息发呆",
+                "start": 775,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 13,
+            "describe": "上下午第一节课，努力集中注意力",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "上下午第二节课，偶尔焦虑地看时间",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "课间发呆休息，望着窗外放空思绪",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "上最后一节课，盼着放学时刻",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "放学回家，背着沉重的书包默默走路",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "完成作业，专注但偶尔叹气",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "看漫画书放松，难得的轻松时刻",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "补弱科练习，翻开额外练习册默默做题",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "继续补弱科练习，偶尔揉揉眼睛",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "洗漱准备睡觉，动作缓慢疲惫",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "睡觉，带着一天的疲惫入睡",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_13",
+            "node_12",
+            "node_11",
+            "node_10",
+            "node_9",
+            "node_8",
+            "node_7",
+            "node_6",
+            "node_5",
+            "node_4",
+            "node_3",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": []
+        }
+      },
+      "chats": [],
+      "currently": "豆包正在教室，课间趴在桌上补觉，脸上带着疲惫神情。",
+      "action": {
+        "event": {
+          "subject": "豆包",
+          "predicate": "此时",
+          "object": "收拾书包准备去食堂",
+          "describe": "收拾书包准备去食堂",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "教室",
+            "学生座位"
+          ],
+          "emoji": "收拾书包准备去食堂"
+        },
+        "obj_event": {
+          "subject": "学生座位",
+          "predicate": "此时",
+          "object": "空置状态",
+          "describe": "空置状态",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "教室",
+            "学生座位"
+          ],
+          "emoji": ""
+        },
+        "start": "20240901-12:00:00",
+        "duration": 5
+      },
+      "coord": [
+        6,
+        6
+      ]
+    },
+    "gemini": {
+      "config_path": "assets/yizhong_school/agents/gemini/agent.json",
+      "status": {
+        "poignancy": 46
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "深度睡眠中，保持稳定作息",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "安稳睡眠，为高效专注的一天储备能量",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "深度休息，隐世高手也需要充足睡眠",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "安静睡眠，松弛感延续到梦境",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "持续睡眠，为明天的跳跃浪漫做准备",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "浅层睡眠，即将迎来新的一天",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "6:45准时起床，高效专注开始新的一天，嘴角带着若有若无的笑意",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "吃早餐，保持松弛心态，边吃边翻看天文杂志",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "起床洗漱整理",
+                "start": 420,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "准备早餐",
+                "start": 435,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "悠闲享用早餐",
+                "start": 445,
+                "duration": 20
+              },
+              {
+                "idx": 3,
+                "describe": "翻阅天文杂志",
+                "start": 465,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "整理物品准备出门",
+                "start": 475,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "到教室，高效完成数学等主科学习，草稿本上画满随意涂鸦",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "整理学习资料，准备数学学习",
+                "start": 480,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "高效专注解决数学核心问题",
+                "start": 490,
+                "duration": 25
+              },
+              {
+                "idx": 2,
+                "describe": "草稿本上随意涂鸦放松",
+                "start": 515,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "检查解题思路，确保理解透彻",
+                "start": 525,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "整理笔记，标记重点内容",
+                "start": 535,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "继续高效学习，不参与无意义刷题竞赛，专注解决核心问题",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "快速回顾数学核心概念",
+                "start": 540,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "专注解决数学难题",
+                "start": 555,
+                "duration": 20
+              },
+              {
+                "idx": 2,
+                "describe": "在草稿本上画涂鸦放松",
+                "start": 575,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "整理学习笔记和错题",
+                "start": 580,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "预习下一节课内容",
+                "start": 590,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "检查学习进度并调整策略",
+                "start": 595,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "课间休息，用冷笑话帮焦虑同桌'破功'，展示幽默解压能力",
+            "start": 600,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "观察同桌状态，判断焦虑程度",
+                "start": 600,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "准备几个适合的冷笑话",
+                "start": 605,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "用幽默方式开场，吸引同桌注意",
+                "start": 615,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "讲第一个冷笑话，观察反应",
+                "start": 620,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "根据反应调整策略，讲第二个冷笑话",
+                "start": 630,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "引导同桌放松，分享轻松话题",
+                "start": 640,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "展示草稿本上的随意涂鸦，转移注意力",
+                "start": 650,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "总结幽默解压的效果，给予鼓励",
+                "start": 655,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 11,
+            "describe": "高效精炼地完成学习任务，保持松弛逻辑思维",
+            "start": 660,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "快速浏览数学作业要求",
+                "start": 660,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "高效完成数学练习题",
+                "start": 665,
+                "duration": 25
+              },
+              {
+                "idx": 2,
+                "describe": "两位同学在讨论学习方法，涉及错题分析、社交技巧和焦虑管理，最终发现自然交流比过度依赖模板更有效。",
+                "start": 690,
+                "duration": 2
+              },
+              {
+                "idx": 3,
+                "describe": "用松弛逻辑检查解题思路",
+                "start": 692,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "整理笔记和错题",
+                "start": 702,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "在草稿本上随意涂鸦放松",
+                "start": 712,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "准备下一节课的学习材料",
+                "start": 717,
+                "duration": 3
+              }
+            ]
+          },
+          {
+            "idx": 12,
+            "describe": "吃午饭，保持高效精炼，边吃边与同学分享天文趣事",
+            "start": 720,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "前往食堂或取餐点",
+                "start": 720,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "选择健康午餐并排队取餐",
+                "start": 725,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "找到座位并与同学汇合",
+                "start": 735,
+                "duration": 5
+              },
+              {
+                "idx": 3,
+                "describe": "高效用餐（主餐部分）",
+                "start": 740,
+                "duration": 15
+              },
+              {
+                "idx": 4,
+                "describe": "分享天文趣事（如黑洞照片、星座故事）",
+                "start": 755,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "继续用餐（配菜部分）",
+                "start": 765,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "讨论学习中的松弛逻辑应用",
+                "start": 775,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 13,
+            "describe": "午睡休息，享受专注换来的自由，反内卷表达体现在实际行动",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "继续高效学习，隐世高手状态全开，解题如行云流水",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "课间调节班级气氛，展示幽默解压，用跳跃浪漫的方式缓解压力",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "高效完成学习任务，草稿本上既有解题步骤又有艺术涂鸦",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "放学，保持松弛感，整理书包时偷偷把天文杂志放好",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "吃晚饭，继续隐世高手状态，边吃边构思新的冷笑话",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "晚自习时间，高效完成学习任务，表面认真实则思维跳跃",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "晚自习间隙偷偷看天文杂志，嘴角带着探索宇宙的笑意",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "继续晚自习，高效专注与松弛感完美结合",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "整理一天所学，在草稿本上画下今日最后一幅涂鸦",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "准时睡觉，保持稳定作息，为明天的隐世高手生活做准备",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_15",
+            "node_14",
+            "node_12",
+            "node_11",
+            "node_10",
+            "node_9",
+            "node_8",
+            "node_7",
+            "node_6",
+            "node_5",
+            "node_4",
+            "node_3",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": [
+            "node_13"
+          ]
+        }
+      },
+      "chats": [
+        [
+          "deepseek",
+          "（快速收起错题本，调整耳机音量）你数学作业都看完了？我刚优化了一套错题分析模板，要不要参考一下？"
+        ],
+        [
+          "gemini",
+          "（头也不抬，继续在草稿本上画着星云涂鸦）错题模板？我一般直接记在脑子里，反正核心概念就那么几个。倒是你那个社交套话模板，要不要借我看看？说不定能帮你优化成冷笑话版本。"
+        ],
+        [
+          "deepseek",
+          "（嘴角微扬，手指在情绪记账APP上快速滑动）冷笑话版本？那得先通过我的焦虑数据模型验证——不过说实话，社交套话模板的优化空间确实比错题本大得多。"
+        ],
+        [
+          "gemini",
+          "（继续画着涂鸦，嘴角带着笑意）焦虑数据模型？听起来比数学公式还复杂。不过说真的，社交套话的精髓在于自然，就像我画星云——看似随意，其实每个点都有它的位置。"
+        ],
+        [
+          "deepseek",
+          "（轻点情绪记账APP，屏幕显示社交焦虑指数）自然确实重要，但我的模型显示：过度自然的失败率比公式化高23%。不过...你的星云涂鸦倒是给了我灵感——也许该把社交模板设计成看似随机的点状分布。"
+        ],
+        [
+          "gemini",
+          "（继续画着星云，笔尖在纸上轻轻一点）点状分布？有意思。不过我的建议是——别太依赖数据模型，有时候最自然的社交就是不需要模板。就像现在，我们聊得不是挺好吗？"
+        ],
+        [
+          "deepseek",
+          "（看着情绪记账APP上的数据波动）你说得对，过度优化的社交确实会失去本质。不过我的焦虑指数显示，这种\"不需要模板\"的对话模式，效率反而比预设模板高出15%。（在答题卡角落轻轻添了一笔鲸鱼尾鳍）"
+        ],
+        [
+          "gemini",
+          "（继续画着星云，瞥了一眼deepseek的答题卡）鲸鱼尾鳍？看来你也在草稿本上找到乐趣了。不过说实话，15%的效率提升还不如我午睡半小时带来的专注度提升呢。"
+        ]
+      ],
+      "currently": "gemini正在教室，一边高效解题一边在草稿本上画涂鸦，嘴角带着若有若无的笑意。",
+      "action": {
+        "event": {
+          "subject": "gemini",
+          "predicate": "此时",
+          "object": "前往食堂或取餐点",
+          "describe": "前往食堂或取餐点",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "食堂",
+            "餐桌"
+          ],
+          "emoji": "前往食堂或取餐点"
+        },
+        "obj_event": {
+          "subject": "餐桌",
+          "predicate": "此时",
+          "object": "正在等待用餐",
+          "describe": "正在等待用餐",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "食堂",
+            "餐桌"
+          ],
+          "emoji": ""
+        },
+        "start": "20240901-12:00:00",
+        "duration": 5
+      },
+      "coord": [
+        45,
+        11
+      ]
+    }
+  },
+  "step": 11
+}

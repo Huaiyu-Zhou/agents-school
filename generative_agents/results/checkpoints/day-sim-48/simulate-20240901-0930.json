@@ -1,0 +1,1645 @@
+{
+  "stride": 30,
+  "time": "20240901-09:30",
+  "maze": {
+    "path": "/home/huaiyuzhou46/agents_school/generative_agents/frontend/static/assets/yizhong_school/maze.json"
+  },
+  "agent_base": {
+    "percept": {
+      "mode": "box",
+      "vision_r": 8,
+      "att_bandwidth": 8
+    },
+    "schedule": {
+      "max_try": 5,
+      "diversity": 5
+    },
+    "think": {
+      "llm": {
+        "provider": "openai",
+        "model": "deepseek-chat",
+        "base_url": "https://api.deepseek.com",
+        "api_key": "sk-08c9d2055c574b4f9964cd711f050fda"
+      },
+      "interval": 1000,
+      "poignancy_max": 150
+    },
+    "chat_iter": 4,
+    "associate": {
+      "embedding": {
+        "provider": "hugging_face",
+        "model": "BAAI/bge-small-zh-v1.5"
+      },
+      "retention": 8
+    }
+  },
+  "agents": {
+    "李明": {
+      "config_path": "assets/yizhong_school/agents/李明/agent.json",
+      "status": {
+        "poignancy": 18
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "起床，完成早晨例行工作（整理床铺、洗漱），准备早餐",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "复习数学和计算机课程，专注学习清华计算机系入学要求",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "整理床铺并整理房间",
+                "start": 420,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "洗漱和个人卫生",
+                "start": 430,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "准备简单早餐（麦片/牛奶）",
+                "start": 445,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "快速检查当日课程安排",
+                "start": 455,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "复习数学课程重点概念",
+                "start": 460,
+                "duration": 15
+              },
+              {
+                "idx": 5,
+                "describe": "研究清华计算机系入学要求",
+                "start": 475,
+                "duration": 15
+              },
+              {
+                "idx": 6,
+                "describe": "整理学习笔记和计划",
+                "start": 490,
+                "duration": 10
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "上数学课，专注听讲并做详细笔记",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "准备数学课教材和笔记本",
+                "start": 480,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "复习上节课的重点内容",
+                "start": 485,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "专注听讲并记录关键概念",
+                "start": 495,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "李明与李老师探讨数学与文学的相通之处，从《滕王阁序》的对称美谈到编程与诗歌创作的结合，计划用算法分析古诗词韵律规律",
+                "start": 510,
+                "duration": 2
+              },
+              {
+                "idx": 4,
+                "describe": "记录老师讲解的解题思路",
+                "start": 512,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "完成课堂练习和例题",
+                "start": 522,
+                "duration": 15
+              },
+              {
+                "idx": 6,
+                "describe": "整理本节课的知识要点",
+                "start": 537,
+                "duration": 3
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "上计算机课程，学习编程理论和算法基础",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "回顾计算机课程预习内容",
+                "start": 540,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "专注听讲编程理论部分",
+                "start": 550,
+                "duration": 20
+              },
+              {
+                "idx": 2,
+                "describe": "记录算法基础要点",
+                "start": 570,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "整理编程代码示例",
+                "start": 585,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "准备下节课的问题",
+                "start": 595,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "自习算法和编程，练习LeetCode题目",
+            "start": 600,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 11,
+            "describe": "继续自习，研究复杂数据结构",
+            "start": 660,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 12,
+            "describe": "在食堂吃午饭，独自用餐时思考数学问题",
+            "start": 720,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 13,
+            "describe": "自习和做作业，完成学校布置的数学和计算机作业",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "继续做作业，整理学习笔记",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "思考复杂数学题并解题，手指轻轻敲击桌面寻找灵感",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "深入研究数学难题，使用树莓派辅助计算",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "写秘密诗歌（声称是'算法练习'），用代码形式隐藏情感表达",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "短暂休息，整理思绪",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "整理颜色编码系统，分类整理当天学习资料和笔记",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "检查树莓派项目，调试代码并备份数据",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "复习当天学习内容，总结数学和计算机知识点",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "准备睡觉，整理第二天学习计划",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "睡觉，睡前思考未解的数学问题",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_6",
+            "node_4",
+            "node_3",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": [
+            "node_5"
+          ]
+        }
+      },
+      "chats": [
+        [
+          "李明",
+          "李老师早，我看到您准备了《滕王阁序》的教案，今天语文课要讲这篇吗？我其实一直觉得王勃的\"落霞与孤鹜齐飞，秋水共长天一色\"这句特别有数学美感，像是某种完美的几何对称。"
+        ],
+        [
+          "李老师",
+          "是的，今天正好要讲这篇。你能从数学角度欣赏这句的对称美，说明你很有观察力。其实语文和数学在很多方面是相通的，都讲究逻辑和美感。"
+        ],
+        [
+          "李明",
+          "确实，我觉得这种对称性很像编程中的递归结构，每一层都呼应着上一层的模式。不过我得承认，我自己写的东西就远没有这种诗意了，更像是算法流程图。"
+        ],
+        [
+          "李老师",
+          "李明，你能把数学思维和文学欣赏结合起来，这很难得。其实写作和编程一样，都需要清晰的逻辑结构，只是表达方式不同。要相信自己的文字也能有独特的美感。"
+        ],
+        [
+          "李明",
+          "谢谢李老师的鼓励。其实我最近在尝试用Python写一些生成诗歌的程序，虽然结果还比较机械，但至少能保证押韵和格律的准确性。也许数学和文学的结合点就在这些算法规律里。"
+        ],
+        [
+          "李老师",
+          "李明，你这个想法很有创意。用编程探索诗歌的韵律规律，本身就是一种跨学科的实践。如果你有兴趣，可以尝试分析一下古诗词中的平仄规律，看看能不能用算法模拟出来。"
+        ],
+        [
+          "李明",
+          "李老师，您这个建议很有意思。我可以用树莓派搭建一个古诗词平仄分析系统，把《滕王阁序》的韵律规律可视化出来，这样既能理解文学美感，又能锻炼编程能力。"
+        ],
+        [
+          "李老师",
+          "李明，你这个可视化项目很有实践意义。如果需要语文方面的资料支持，或者想讨论《滕王阁序》的文学背景，随时可以来找我。记得保持这种探索精神，跨学科思维会让你走得更远。"
+        ]
+      ],
+      "currently": "李明正在教室，思考一道复杂的数学题，手指轻轻敲击桌面。",
+      "action": {
+        "event": {
+          "subject": "李明",
+          "predicate": "此时",
+          "object": "记录算法基础要点",
+          "describe": "记录算法基础要点",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "yizhong_school",
+            "教室"
+          ],
+          "emoji": "记录算法基础要点"
+        },
+        "obj_event": {
+          "subject": "教室",
+          "predicate": "此时",
+          "object": "正在用于教学记录",
+          "describe": "正在用于教学记录",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "yizhong_school",
+            "教室"
+          ],
+          "emoji": ""
+        },
+        "start": "20240901-09:30:00",
+        "duration": 15
+      },
+      "coord": [
+        35,
+        10
+      ]
+    },
+    "张华": {
+      "config_path": "assets/yizhong_school/agents/张华/agent.json",
+      "status": {
+        "poignancy": 33
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "起床，在皮革笔记本上记录晨间灵感，引用唐诗中的意象",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "吃早餐，边吃边阅读唐诗选集，品味古典韵律之美",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "准备早餐并摆放餐具",
+                "start": 420,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "边吃早餐边阅读唐诗选集第一首诗",
+                "start": 430,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "品味诗歌韵律，在皮革笔记本上记录感悟",
+                "start": 445,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "继续阅读唐诗选集第二首诗",
+                "start": 455,
+                "duration": 15
+              },
+              {
+                "idx": 4,
+                "describe": "引用诗歌意象，记录晨间灵感",
+                "start": 470,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "整理餐具，准备上学物品",
+                "start": 475,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "上语文课，专注听讲并记录课堂中的文学启发和修辞手法",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "整理语文课本和笔记本，准备上课",
+                "start": 480,
+                "duration": 0
+              },
+              {
+                "idx": 1,
+                "describe": "张华和王芳讨论唐诗的文学价值与科学分析，探讨诗歌韵律的数学模式、诗人创作时的认知过程以及文学与科学的不同视角。",
+                "start": 480,
+                "duration": 1
+              },
+              {
+                "idx": 2,
+                "describe": "专注听讲老师讲解古典文学背景",
+                "start": 481,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "记录课堂中的文学修辞手法和启发",
+                "start": 496,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "分析古代文学作品的情感表达方式",
+                "start": 506,
+                "duration": 15
+              },
+              {
+                "idx": 5,
+                "describe": "在笔记本上记录个人感悟和联想",
+                "start": 521,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "整理课堂笔记，总结文学知识点",
+                "start": 531,
+                "duration": 9
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "继续语文课学习，分析古代文学作品中的情感表达",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "专注听讲并记录老师讲解的文学修辞手法",
+                "start": 540,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "分析古代诗歌中的情感表达方式",
+                "start": 555,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "在皮革笔记本上记录文学启发和灵感",
+                "start": 570,
+                "duration": 0
+              },
+              {
+                "idx": 3,
+                "describe": "张华和王芳探讨化学实验规律与诗歌韵律的相似性，并讨论用数学模型（如回归分析、酶动力学模型）跨学科研究化学反应、历史变迁和诗歌情感变化的可能性。",
+                "start": 570,
+                "duration": 2
+              },
+              {
+                "idx": 4,
+                "describe": "思考如何将课堂内容应用于历史小说创作",
+                "start": 572,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "整理课堂笔记，标注重点文学技巧",
+                "start": 582,
+                "duration": 18
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "上历史课，分析历史事件中的模式和因果关系",
+            "start": 600,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 11,
+            "describe": "历史课小组讨论，分享对历史人物动机的共情理解",
+            "start": 660,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 12,
+            "describe": "在食堂吃午饭，仔细观察食堂建筑的细节和设计风格",
+            "start": 720,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 13,
+            "describe": "在图书馆研究历史文献，查找关于唐代社会生活的资料",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "继续图书馆研究，整理历史事件的时间线和人物关系",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "写作练习，创作历史小说片段，描绘唐代文人生活场景",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "修改和完善上午创作的小说片段，加入更多历史细节",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "阅读经典文学作品《红楼梦》，分析人物性格和情节发展",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "继续阅读文学作品，记录书中的优美词句和深刻见解",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "整理复古明信片收藏，按历史时期和主题分类整理",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "在明信片上记录今日观察到的建筑细节和历史联想",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "反思一天的学习收获，在皮革笔记本上写下感悟和灵感",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "准备睡觉，整理书桌，计划明天的学习和创作安排",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "睡觉，睡前回想今日读到的唐诗意境",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_8",
+            "node_7",
+            "node_6",
+            "node_5",
+            "node_3",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": [
+            "node_4"
+          ]
+        }
+      },
+      "chats": [
+        [
+          "张华",
+          "早上好，王芳！我刚才在读唐诗，正好看到你在吃早餐。今天食堂的早餐怎么样？我早上也简单吃了点，现在正准备去上语文课。"
+        ],
+        [
+          "王芳",
+          "早上好，张华！早餐还可以，不过我更关注营养成分和能量摄入数据。对了，你刚才读的唐诗有什么科学规律吗？比如韵律的数学模式或者诗人创作时的认知过程？"
+        ],
+        [
+          "张华",
+          "哈哈，你总是能从科学角度看待文学！唐诗的韵律确实有严格的平仄格律，就像数学公式一样精妙。不过我更着迷于诗人在特定历史背景下如何将情感融入这种形式美中，比如杜甫在安史之乱时期的作品就特别打动我。"
+        ],
+        [
+          "王芳",
+          "这听起来很有意思！从认知科学的角度看，诗人创作时的脑部活动模式一定很特别。你有没有想过，如果给杜甫做fMRI扫描，他创作时的大脑激活区域会是怎样的？"
+        ],
+        [
+          "张华",
+          "你的科学视角总是这么独特！不过我觉得诗歌的魅力恰恰在于它无法被完全量化，就像历史中的那些瞬间，虽然可以用数据记录，但真正动人的是背后的人文情感。我得去上语文课了，回头再聊！"
+        ],
+        [
+          "张华",
+          "王芳，刚才看到你那么专注地记录化学实验原理，让我想起了我们之前讨论的唐诗与科学分析的话题。其实化学反应的规律性，就像诗歌的韵律一样，都蕴含着某种内在的模式美。"
+        ],
+        [
+          "王芳",
+          "确实，化学反应的规律性让我想到我们之前讨论的诗歌韵律。不过我更感兴趣的是，这些模式背后是否有可量化的数据支撑？比如反应速率与温度的关系，就像诗歌中平仄与情感表达的关系一样，都可以用数据来分析。"
+        ],
+        [
+          "张华",
+          "你说得对，这种量化的视角很有意思。就像我在研究历史文献时，也会尝试用统计方法分析不同朝代诗人的用词偏好，看看能否找到时代变迁在文学中的映射。"
+        ],
+        [
+          "王芳",
+          "我最近在做一个关于酶活性与pH值关系的实验，发现数据曲线呈现出非常规律的S形。这让我想到，也许诗歌中的情感变化也可以用类似的数学模型来描述？你有没有尝试过用回归分析来研究不同诗人作品的情感强度变化？"
+        ],
+        [
+          "张华",
+          "这个想法很有启发性！我确实尝试过用简单的统计方法分析过不同诗人作品中的情感词频，但回归分析这种更精细的数学模型还没尝试过。不过你说的S形曲线让我想到，历史事件的发展轨迹有时也呈现出类似的规律性变化。"
+        ],
+        [
+          "王芳",
+          "张华，你提到的历史事件发展轨迹让我想到，也许我们可以建立一个跨学科的研究模型。比如用酶动力学的数学模型来分析历史变迁的速率，或者用诗歌情感分析的方法来研究化学反应中的能量变化趋势。"
+        ],
+        [
+          "张华",
+          "王芳，你这个跨学科研究的想法太棒了！就像我在图书馆研究历史文献时，常常发现不同领域的知识其实有着惊人的相似性。也许我们可以先从唐代诗歌的情感曲线分析入手，看看能否建立一种文学与科学的对话模型。"
+        ],
+        [
+          "王芳",
+          "张华，我觉得我们可以先从收集唐代诗歌的情感词汇频率数据开始，然后尝试用酶动力学中的米氏方程模型来拟合这些数据，看看能否找到诗歌情感变化的规律性模式。"
+        ]
+      ],
+      "currently": "张华正在教室，翻阅一本唐诗选集，在皮革笔记本上记录灵感。",
+      "action": {
+        "event": {
+          "subject": "张华",
+          "predicate": "对话",
+          "object": "王芳",
+          "describe": "张华和王芳探讨化学实验规律与诗歌韵律的相似性，并讨论用数学模型（如回归分析、酶动力学模型）跨学科研究化学反应、历史变迁和诗歌情感变化的可能性。",
+          "address": [
+            "yizhong_school",
+            "办公室"
+          ],
+          "emoji": "💬"
+        },
+        "obj_event": null,
+        "start": "20240901-09:30:00",
+        "duration": 2
+      },
+      "coord": [
+        20,
+        11
+      ]
+    },
+    "王芳": {
+      "config_path": "assets/yizhong_school/agents/王芳/agent.json",
+      "status": {
+        "poignancy": 26
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "起床并完成早晨的例行工作，记录睡眠质量数据，准备早餐",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "进行小型植物生长实验观察，测量植物高度并记录数据，思考生长规律",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "起床并整理床铺",
+                "start": 420,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "洗漱和个人卫生",
+                "start": 430,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "记录睡眠质量数据（睡眠时长、深度睡眠时间、醒来次数）",
+                "start": 440,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "准备早餐并进食",
+                "start": 450,
+                "duration": 15
+              },
+              {
+                "idx": 4,
+                "describe": "检查植物生长实验设备",
+                "start": 465,
+                "duration": 5
+              },
+              {
+                "idx": 5,
+                "describe": "测量不同组植物的高度并记录数据",
+                "start": 470,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "观察植物叶片颜色和生长状态",
+                "start": 480,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "记录环境条件（温度、湿度）",
+                "start": 485,
+                "duration": 5
+              },
+              {
+                "idx": 8,
+                "describe": "分析数据并思考生长规律",
+                "start": 490,
+                "duration": 10
+              },
+              {
+                "idx": 9,
+                "describe": "整理实验记录和准备上学物品",
+                "start": 500,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "生物课学习，专注听讲并记录实验原理，思考细胞分裂机制",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "准备生物课学习材料，整理笔记本和实验记录本",
+                "start": 480,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "专注听讲，记录细胞结构基础知识",
+                "start": 485,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "记录细胞分裂过程的关键步骤",
+                "start": 500,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "思考有丝分裂与减数分裂的差异",
+                "start": 510,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "记录实验原理和注意事项",
+                "start": 520,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "思考细胞分裂机制在生物医学中的应用",
+                "start": 530,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "整理课堂笔记，标注重点问题",
+                "start": 535,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "化学课学习，分析化学反应方程式，思考实验设计",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "专注听讲并记录化学实验原理",
+                "start": 540,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "分析化学反应方程式",
+                "start": 555,
+                "duration": 15
+              },
+              {
+                "idx": 2,
+                "describe": "思考实验设计并记录疑问",
+                "start": 570,
+                "duration": 0
+              },
+              {
+                "idx": 3,
+                "describe": "张华和王芳探讨化学实验规律与诗歌韵律的相似性，并讨论用数学模型（如回归分析、酶动力学模型）跨学科研究化学反应、历史变迁和诗歌情感变化的可能性。",
+                "start": 570,
+                "duration": 2
+              },
+              {
+                "idx": 4,
+                "describe": "提出'为什么这个反应会产生这种产物？'的问题",
+                "start": 572,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "查阅教材验证反应机理",
+                "start": 582,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "整理化学实验笔记",
+                "start": 592,
+                "duration": 8
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "课间休息，整理实验笔记，提出'为什么这个反应会产生这种产物？'的问题",
+            "start": 600,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 11,
+            "describe": "自习时间，预习下午实验内容，查阅相关文献",
+            "start": 660,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 12,
+            "describe": "在食堂吃午饭，观察食物营养成分，思考消化过程",
+            "start": 720,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 13,
+            "describe": "在实验室做实验，按照严谨流程操作，记录每一步数据",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "继续实验室实验，调整参数观察不同结果，保持怀疑态度验证假设",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "分析实验数据，使用统计方法处理结果，寻找规律和异常值",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "整理实验报告，绘制图表，撰写结论部分",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "阅读科研论文，重点关注方法论部分，思考如何应用到自己的研究中",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "晚餐时间，同时思考白天实验中的问题，提出改进方案",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "追踪睡眠、情绪、学习时间数据，制作数据可视化图表",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "复习当天学习内容，整理知识体系，准备第二天实验",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "进行反应时间实验，使用秒表测量不同条件下的反应速度",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "整理背包里的多功能工具，准备第二天实验材料，记录今日收获",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "睡觉，回顾一天的科学发现，思考明日研究方向",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_6",
+            "node_5",
+            "node_3",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": [
+            "node_4",
+            "node_2"
+          ]
+        }
+      },
+      "chats": [
+        [
+          "张华",
+          "早上好，王芳！我刚才在读唐诗，正好看到你在吃早餐。今天食堂的早餐怎么样？我早上也简单吃了点，现在正准备去上语文课。"
+        ],
+        [
+          "王芳",
+          "早上好，张华！早餐还可以，不过我更关注营养成分和能量摄入数据。对了，你刚才读的唐诗有什么科学规律吗？比如韵律的数学模式或者诗人创作时的认知过程？"
+        ],
+        [
+          "张华",
+          "哈哈，你总是能从科学角度看待文学！唐诗的韵律确实有严格的平仄格律，就像数学公式一样精妙。不过我更着迷于诗人在特定历史背景下如何将情感融入这种形式美中，比如杜甫在安史之乱时期的作品就特别打动我。"
+        ],
+        [
+          "王芳",
+          "这听起来很有意思！从认知科学的角度看，诗人创作时的脑部活动模式一定很特别。你有没有想过，如果给杜甫做fMRI扫描，他创作时的大脑激活区域会是怎样的？"
+        ],
+        [
+          "张华",
+          "你的科学视角总是这么独特！不过我觉得诗歌的魅力恰恰在于它无法被完全量化，就像历史中的那些瞬间，虽然可以用数据记录，但真正动人的是背后的人文情感。我得去上语文课了，回头再聊！"
+        ],
+        [
+          "张华",
+          "王芳，刚才看到你那么专注地记录化学实验原理，让我想起了我们之前讨论的唐诗与科学分析的话题。其实化学反应的规律性，就像诗歌的韵律一样，都蕴含着某种内在的模式美。"
+        ],
+        [
+          "王芳",
+          "确实，化学反应的规律性让我想到我们之前讨论的诗歌韵律。不过我更感兴趣的是，这些模式背后是否有可量化的数据支撑？比如反应速率与温度的关系，就像诗歌中平仄与情感表达的关系一样，都可以用数据来分析。"
+        ],
+        [
+          "张华",
+          "你说得对，这种量化的视角很有意思。就像我在研究历史文献时，也会尝试用统计方法分析不同朝代诗人的用词偏好，看看能否找到时代变迁在文学中的映射。"
+        ],
+        [
+          "王芳",
+          "我最近在做一个关于酶活性与pH值关系的实验，发现数据曲线呈现出非常规律的S形。这让我想到，也许诗歌中的情感变化也可以用类似的数学模型来描述？你有没有尝试过用回归分析来研究不同诗人作品的情感强度变化？"
+        ],
+        [
+          "张华",
+          "这个想法很有启发性！我确实尝试过用简单的统计方法分析过不同诗人作品中的情感词频，但回归分析这种更精细的数学模型还没尝试过。不过你说的S形曲线让我想到，历史事件的发展轨迹有时也呈现出类似的规律性变化。"
+        ],
+        [
+          "王芳",
+          "张华，你提到的历史事件发展轨迹让我想到，也许我们可以建立一个跨学科的研究模型。比如用酶动力学的数学模型来分析历史变迁的速率，或者用诗歌情感分析的方法来研究化学反应中的能量变化趋势。"
+        ],
+        [
+          "张华",
+          "王芳，你这个跨学科研究的想法太棒了！就像我在图书馆研究历史文献时，常常发现不同领域的知识其实有着惊人的相似性。也许我们可以先从唐代诗歌的情感曲线分析入手，看看能否建立一种文学与科学的对话模型。"
+        ],
+        [
+          "王芳",
+          "张华，我觉得我们可以先从收集唐代诗歌的情感词汇频率数据开始，然后尝试用酶动力学中的米氏方程模型来拟合这些数据，看看能否找到诗歌情感变化的规律性模式。"
+        ]
+      ],
+      "currently": "王芳正在教室，记录实验数据，眉头微皱思考着科学问题。",
+      "action": {
+        "event": {
+          "subject": "王芳",
+          "predicate": "对话",
+          "object": "张华",
+          "describe": "张华和王芳探讨化学实验规律与诗歌韵律的相似性，并讨论用数学模型（如回归分析、酶动力学模型）跨学科研究化学反应、历史变迁和诗歌情感变化的可能性。",
+          "address": [
+            "yizhong_school",
+            "办公室"
+          ],
+          "emoji": "💬"
+        },
+        "obj_event": null,
+        "start": "20240901-09:30:00",
+        "duration": 2
+      },
+      "coord": [
+        20,
+        10
+      ]
+    },
+    "李老师": {
+      "config_path": "assets/yizhong_school/agents/李老师/agent.json",
+      "status": {
+        "poignancy": 13
+      },
+      "schedule": {
+        "create": "20240901-07:00:00",
+        "daily_schedule": [
+          {
+            "idx": 0,
+            "describe": "睡觉",
+            "start": 0,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 1,
+            "describe": "睡觉",
+            "start": 60,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 2,
+            "describe": "睡觉",
+            "start": 120,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 3,
+            "describe": "睡觉",
+            "start": 180,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 4,
+            "describe": "睡觉",
+            "start": 240,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 5,
+            "describe": "睡觉",
+            "start": 300,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 6,
+            "describe": "起床，准备早餐，整理教学材料",
+            "start": 360,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 7,
+            "describe": "到校，检查教室准备情况，泡好应急茶",
+            "start": 420,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "起床洗漱",
+                "start": 420,
+                "duration": 15
+              },
+              {
+                "idx": 1,
+                "describe": "准备简单早餐",
+                "start": 435,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "整理教学材料和班会材料",
+                "start": 445,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "检查公文包确保材料齐全",
+                "start": 460,
+                "duration": 5
+              },
+              {
+                "idx": 4,
+                "describe": "出门前往学校",
+                "start": 465,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "到校后检查教室卫生和桌椅摆放",
+                "start": 475,
+                "duration": 10
+              },
+              {
+                "idx": 6,
+                "describe": "打开多媒体设备准备课件",
+                "start": 485,
+                "duration": 5
+              },
+              {
+                "idx": 7,
+                "describe": "泡好应急茶准备备用零食",
+                "start": 490,
+                "duration": 5
+              },
+              {
+                "idx": 8,
+                "describe": "在黑板上写下今日课程要点",
+                "start": 495,
+                "duration": 5
+              },
+              {
+                "idx": 9,
+                "describe": "最后检查教学材料准备情况",
+                "start": 500,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 8,
+            "describe": "第一节语文课：讲解《滕王阁序》，用烹饪比喻解释骈文结构",
+            "start": 480,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "整理教学材料和《滕王阁序》教案",
+                "start": 480,
+                "duration": 10
+              },
+              {
+                "idx": 1,
+                "describe": "准备烹饪比喻的教学道具（如食材图片）",
+                "start": 490,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "检查多媒体设备，准备PPT课件",
+                "start": 500,
+                "duration": 10
+              },
+              {
+                "idx": 3,
+                "describe": "提前到教室布置板书框架",
+                "start": 510,
+                "duration": 0
+              },
+              {
+                "idx": 4,
+                "describe": "李明与李老师探讨数学与文学的相通之处，从《滕王阁序》的对称美谈到编程与诗歌创作的结合，计划用算法分析古诗词韵律规律。",
+                "start": 510,
+                "duration": 2
+              },
+              {
+                "idx": 5,
+                "describe": "学生到校时进行简短问候和检查",
+                "start": 512,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "正式上课：介绍《滕王阁序》背景和作者",
+                "start": 517,
+                "duration": 10
+              },
+              {
+                "idx": 7,
+                "describe": "讲解骈文结构，使用烹饪比喻解释",
+                "start": 527,
+                "duration": 13
+              }
+            ]
+          },
+          {
+            "idx": 9,
+            "describe": "第二节语文课：分析高考作文技巧，关注学生理解情况",
+            "start": 540,
+            "duration": 60,
+            "decompose": [
+              {
+                "idx": 0,
+                "describe": "回顾上节课内容，引出高考作文主题",
+                "start": 540,
+                "duration": 5
+              },
+              {
+                "idx": 1,
+                "describe": "讲解高考作文评分标准",
+                "start": 545,
+                "duration": 10
+              },
+              {
+                "idx": 2,
+                "describe": "分析优秀范文结构特点",
+                "start": 555,
+                "duration": 15
+              },
+              {
+                "idx": 3,
+                "describe": "用烹饪比喻解释作文构思过程",
+                "start": 570,
+                "duration": 10
+              },
+              {
+                "idx": 4,
+                "describe": "学生小组讨论作文构思",
+                "start": 580,
+                "duration": 10
+              },
+              {
+                "idx": 5,
+                "describe": "个别指导有困难的学生",
+                "start": 590,
+                "duration": 5
+              },
+              {
+                "idx": 6,
+                "describe": "总结本节课要点",
+                "start": 595,
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "idx": 10,
+            "describe": "第三节语文课：文言文精讲，洞察学生难点及时调整教学方法",
+            "start": 600,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 11,
+            "describe": "第四节语文课：诗词鉴赏，鼓励学生表达个人见解",
+            "start": 660,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 12,
+            "describe": "午餐时间，与两名高三学生个别谈话，了解学习压力",
+            "start": 720,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 13,
+            "describe": "高三毕业班主题班会：新学期动员，分享教育改变人生的故事",
+            "start": 780,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 14,
+            "describe": "辅导课：针对薄弱学生进行一对一辅导，耐心解答问题",
+            "start": 840,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 15,
+            "describe": "批改上午作业，在优秀作业上写鼓励评语",
+            "start": 900,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 16,
+            "describe": "备课：准备明天教学内容，设计教学时机",
+            "start": 960,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 17,
+            "describe": "检查学生锁柜，为明天生日的学生留鼓励纸条",
+            "start": 1020,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 18,
+            "describe": "离校回家，路上思考学生成长情况",
+            "start": 1080,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 19,
+            "describe": "晚餐后继续备课，准备下周教学材料",
+            "start": 1140,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 20,
+            "describe": "整理学生档案，记录个别学生需要特别关注的情况",
+            "start": 1200,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 21,
+            "describe": "阅读教育心理学书籍，提升教学洞察力",
+            "start": 1260,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 22,
+            "describe": "准备第二天工作，检查教学用具和应急茶零食",
+            "start": 1320,
+            "duration": 60,
+            "decompose": {}
+          },
+          {
+            "idx": 23,
+            "describe": "休息，回顾一天工作，思考如何更好关爱学生",
+            "start": 1380,
+            "duration": 60,
+            "decompose": {}
+          }
+        ]
+      },
+      "associate": {
+        "memory": {
+          "event": [
+            "node_4",
+            "node_2",
+            "node_1"
+          ],
+          "thought": [
+            "node_0"
+          ],
+          "chat": [
+            "node_3"
+          ]
+        }
+      },
+      "chats": [
+        [
+          "李明",
+          "李老师早，我看到您准备了《滕王阁序》的教案，今天语文课要讲这篇吗？我其实一直觉得王勃的\"落霞与孤鹜齐飞，秋水共长天一色\"这句特别有数学美感，像是某种完美的几何对称。"
+        ],
+        [
+          "李老师",
+          "是的，今天正好要讲这篇。你能从数学角度欣赏这句的对称美，说明你很有观察力。其实语文和数学在很多方面是相通的，都讲究逻辑和美感。"
+        ],
+        [
+          "李明",
+          "确实，我觉得这种对称性很像编程中的递归结构，每一层都呼应着上一层的模式。不过我得承认，我自己写的东西就远没有这种诗意了，更像是算法流程图。"
+        ],
+        [
+          "李老师",
+          "李明，你能把数学思维和文学欣赏结合起来，这很难得。其实写作和编程一样，都需要清晰的逻辑结构，只是表达方式不同。要相信自己的文字也能有独特的美感。"
+        ],
+        [
+          "李明",
+          "谢谢李老师的鼓励。其实我最近在尝试用Python写一些生成诗歌的程序，虽然结果还比较机械，但至少能保证押韵和格律的准确性。也许数学和文学的结合点就在这些算法规律里。"
+        ],
+        [
+          "李老师",
+          "李明，你这个想法很有创意。用编程探索诗歌的韵律规律，本身就是一种跨学科的实践。如果你有兴趣，可以尝试分析一下古诗词中的平仄规律，看看能不能用算法模拟出来。"
+        ],
+        [
+          "李明",
+          "李老师，您这个建议很有意思。我可以用树莓派搭建一个古诗词平仄分析系统，把《滕王阁序》的韵律规律可视化出来，这样既能理解文学美感，又能锻炼编程能力。"
+        ],
+        [
+          "李老师",
+          "李明，你这个可视化项目很有实践意义。如果需要语文方面的资料支持，或者想讨论《滕王阁序》的文学背景，随时可以来找我。记得保持这种探索精神，跨学科思维会让你走得更远。"
+        ]
+      ],
+      "currently": "李老师正在办公室，一边批改作业一边准备班会材料，桌上放着茶和备用零食。",
+      "action": {
+        "event": {
+          "subject": "李老师",
+          "predicate": "此时",
+          "object": "用烹饪比喻解释作文构思过程",
+          "describe": "用烹饪比喻解释作文构思过程",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "教室",
+            "黑板"
+          ],
+          "emoji": "用烹饪比喻解释作文构思过程"
+        },
+        "obj_event": {
+          "subject": "黑板",
+          "predicate": "此时",
+          "object": "正在用于教学演示",
+          "describe": "正在用于教学演示",
+          "address": [
+            "yizhong_school",
+            "yizhong_school",
+            "教室",
+            "黑板"
+          ],
+          "emoji": ""
+        },
+        "start": "20240901-09:30:00",
+        "duration": 10
+      },
+      "coord": [
+        20,
+        10
+      ]
+    }
+  },
+  "step": 6
+}

@@ -51,5 +51,8 @@ secrets.txt
 *.key
 *.pem
 
+# Backup
+backup_generative_agents_20260310/
+
 # Git worktrees
 .worktrees/

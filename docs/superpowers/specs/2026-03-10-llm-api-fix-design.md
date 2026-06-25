@@ -1,9 +1,11 @@
-# LLM API Connectivity Fix Design Specification
+# LLM API Connectivity Fix Design Specification (Historical)
 
 **Date:** March 10, 2026  
+**Updated:** March 14, 2026  
 **Project:** AI一中 (AI Yizhong) - Chinese High School Simulation  
 **Author:** AI Assistant  
-**Status:** Approved ✅
+**Status:** LLM API issues resolved ✅  
+**Note:** DeepSeek API now working. Current issues are with embedding model caching and vector store operations.
 
 ## Problem Statement
 
